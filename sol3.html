@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ôn thi Chuyên Tin - Câu 3: Two Pointers, Binary Search, CTDL, DP & Toán nâng cao</title>
+<title>Ôn thi Chuyên Tin NBK - Câu 3: Two Pointers, Binary Search, CTDL, DP & Toán nâng cao</title>
 <style>
   :root {
     --bg: #0f1419;
@@ -208,7 +208,7 @@
 <div class="wrap">
 
 <header class="page">
-  <h1>📕 Ôn thi chuyên Tin — Tuyển tập Câu 3</h1>
+  <h1>📕 Ôn thi Chuyên Tin NBK — Tuyển tập Câu 3</h1>
   <p>Câu phân loại khá–giỏi • Kỹ thuật tối ưu độ phức tạp</p>
   <p class="toc-tag">Two Pointers • Binary Search • CTDL nâng cao • DP • Toán nâng cao</p>
 </header>
@@ -593,7 +593,7 @@ vector&lt;<span class="ty">int</span>&gt; a;
     }
     <span class="kw">return</span> best == INT_MAX ? -<span class="nu">1</span> : best;
 }</pre>
-<div class="warn"><b>map vs unordered_map — kinh nghiệm thực chiến:</b> <code>map</code> là O(log N) mỗi thao tác (cây cân bằng). <code>unordered_map</code> trung bình O(1) nhưng giám khảo <b>rất hay sinh test chống Hash (Anti-Hash Test)</b> khiến nó tụt xuống O(N)/thao tác → tổng O(N²) → <span class="bad">TLE</span>. Trong thi HSG, ưu tiên <code>std::map</code> cho an toàn. Nếu bắt buộc dùng <code>unordered_map</code> vì tốc độ, nên đổi hàm băm bằng một seed ngẫu nhiên (custom hash) để chống test phá.</div>
+<div class="warn"><b>map vs unordered_map — kinh nghiệm thực chiến:</b> <code>map</code> là O(log N) mỗi thao tác (cây cân bằng). <code>unordered_map</code> trung bình O(1) nhưng giám khảo <b>rất hay sinh test chống Hash (Anti-Hash Test)</b> khiến nó tụt xuống O(N)/thao tác → tổng O(N²) → <span class="bad">TLE</span>. Trong kỳ thi, ưu tiên <code>std::map</code> cho an toàn. Nếu bắt buộc dùng <code>unordered_map</code> vì tốc độ, nên đổi hàm băm bằng một seed ngẫu nhiên (custom hash) để chống test phá.</div>
 
 <!-- 3.3 -->
 <h3 class="topic" id="t8">3.3 Truy vấn Min/Max trên đoạn — Sparse Table</h3>
