@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn thi HSG Tin học — Tuyển tập Lời giải & Lý thuyết (Câu 1 → 4)</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #1a212b;
+    --panel2: #232c38;
+    --accent: #4fc3f7;
+    --accent2: #ffb74d;
+    --green: #81c784;
+    --red: #e57373;
+    --text: #e6edf3;
+    --muted: #9aa7b4;
+    --border: #2d3947;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; }
+
+  header.page {
+    text-align: center;
+    padding: 48px 24px 40px;
+    background: linear-gradient(135deg, #1a212b 0%, #232c38 100%);
+    border-radius: 18px;
+    margin-bottom: 36px;
+    border: 1px solid var(--border);
+  }
+  header.page .emoji { font-size: 48px; display: block; margin-bottom: 8px; }
+  header.page h1 { margin: 0 0 12px; font-size: 32px; color: var(--accent); }
+  header.page p { margin: 6px 0; color: var(--muted); font-size: 17px; }
+  header.page .tags { margin-top: 16px; }
+  .tag {
+    display: inline-block;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 14px;
+    background: var(--panel2);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    margin: 3px;
+  }
+
+  .intro {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 36px;
+  }
+  .intro h2 { margin: 0 0 10px; color: var(--accent2); font-size: 20px; }
+  .intro p { margin: 8px 0; color: var(--text); }
+  .intro .note {
+    margin-top: 14px;
+    background: #2b1f1f;
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+  .intro .note b { color: var(--red); }
+
+  .section-title {
+    font-size: 22px;
+    color: var(--accent);
+    margin: 0 0 20px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+  }
+
+  /* Grid 4 thẻ */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+  a.card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  a.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 28px rgba(0,0,0,.4);
+  }
+  a.card .stripe {
+    position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  }
+  a.card .top {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 12px;
+  }
+  a.card .badge {
+    flex: 0 0 auto;
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 800;
+    color: #0f1419;
+  }
+  a.card h3 { margin: 0; font-size: 20px; color: var(--text); }
+  a.card .level { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  a.card p.desc { margin: 4px 0 14px; color: var(--muted); font-size: 14.5px; }
+  a.card .topics { display: flex; flex-wrap: wrap; gap: 6px; }
+  a.card .chip {
+    font-size: 12px; padding: 3px 9px; border-radius: 10px;
+    background: var(--panel2); color: var(--accent); border: 1px solid var(--border);
+  }
+  a.card .go {
+    margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--accent);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* Màu riêng cho từng câu */
+  .c1 .stripe { background: linear-gradient(90deg,#4fc3f7,#5bd6ff); }
+  .c1 .badge  { background: #4fc3f7; }
+  .c2 .stripe { background: linear-gradient(90deg,#81c784,#a5d6a7); }
+  .c2 .badge  { background: #81c784; }
+  .c3 .stripe { background: linear-gradient(90deg,#ffb74d,#ffd180); }
+  .c3 .badge  { background: #ffb74d; }
+  .c4 .stripe { background: linear-gradient(90deg,#e57373,#ff8a80); }
+  .c4 .badge  { background: #e57373; }
+
+  footer {
+    margin-top: 48px; text-align: center; color: var(--muted); font-size: 14px;
+  }
+  footer .hint {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; text-align: left;
+  }
+  footer .hint b { color: var(--accent2); }
+  code {
+    background: var(--panel2); padding: 2px 6px; border-radius: 4px;
+    font-family: "JetBrains Mono", Consolas, monospace; font-size: 13px; color: var(--accent2);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page">
+    <span class="emoji">🎓</span>
+    <h1>Ôn thi HSG Tin học — Tuyển tập Lời giải &amp; Lý thuyết</h1>
+    <p>Tổng hợp các dạng bài Câu 1 → Câu 4 trong đề thi HSG cấp tỉnh</p>
+    <p>Lý thuyết chi tiết • Code mẫu C++ • Phân tích độ phức tạp</p>
+    <div class="tags">
+      <span class="tag">Toán &amp; Số học</span>
+      <span class="tag">Xử lý Xâu</span>
+      <span class="tag">Prefix Sum / Two Pointers</span>
+      <span class="tag">Binary Search</span>
+      <span class="tag">DP</span>
+      <span class="tag">CTDL nâng cao</span>
+    </div>
+  </header>
+
+  <div class="intro">
+    <h2>📖 Giới thiệu</h2>
+    <p>Bộ tài liệu này hệ thống hóa các <b>dạng bài trọng tâm</b> theo cấu trúc đề thi HSG Tin học cấp tỉnh, đi từ cơ bản đến phân loại xuất sắc. Mỗi câu gồm: <b>lý thuyết</b>, <b>công thức</b>, <b>code mẫu C++ có chú thích</b>, phân tích <b>độ phức tạp</b>, và bảng tra "dấu hiệu đề → kỹ thuật".</p>
+    <p>Chọn một câu bên dưới để bắt đầu. Mỗi trang đều có <b>mục lục</b> điều hướng và hỗ trợ <b>in ra PDF</b>.</p>
+    <div class="note"><b>🛑 Lưu ý môi trường:</b> Themis chấm chuẩn <b>C++14</b>. Toàn bộ code trong tài liệu đã được rà để biên dịch sạch trên C++14 (không dùng structured binding <code>auto [x,y]</code>, <code>std::gcd</code>, hay <code>auto</code> làm tham số hàm). Chi tiết xem ở Câu 1.</div>
+  </div>
+
+  <h2 class="section-title">🗂️ Chọn câu để học</h2>
+  <div class="grid">
+
+    <a class="card c1" href="sol.html">
+      <div class="stripe"></div>
+      <div class="top">
+        <div class="badge">1</div>
+        <div>
+          <h3>Câu 1 — Toán &amp; Số học cơ bản</h3>
+          <div class="level">Mức độ: Cơ bản • Lấy điểm tuyệt đối</div>
+        </div>
+      </div>
+      <p class="desc">Công thức O(1)/O(log N)/O(√N) thay cho vòng lặp "trâu". Nền tảng tránh TLE &amp; tràn số.</p>
+      <div class="topics">
+        <span class="chip">Tổng CSC</span>
+        <span class="chip">Ceiling division</span>
+        <span class="chip">GCD/LCM</span>
+        <span class="chip">Số nguyên tố</span>
+        <span class="chip">Bù trừ</span>
+        <span class="chip">Lũy thừa nhanh</span>
+      </div>
+      <div class="go">Mở Câu 1 →</div>
+    </a>
+
+    <a class="card c2" href="sol2.html">
+      <div class="stripe"></div>
+      <div class="top">
+        <div class="badge">2</div>
+        <div>
+          <h3>Câu 2 — Xâu, Số học &amp; Prefix Sum</h3>
+          <div class="level">Mức độ: Trung bình • Bắt đầu phân hóa</div>
+        </div>
+      </div>
+      <p class="desc">Xử lý xâu thành thạo, sàng số học, và kỹ thuật hạ O(N²) → O(N) bằng cộng dồn / cửa sổ trượt.</p>
+      <div class="topics">
+        <span class="chip">Xử lý Xâu</span>
+        <span class="chip">Sàng Eratosthenes</span>
+        <span class="chip">Prefix Sum</span>
+        <span class="chip">Prefix/Suffix Max</span>
+        <span class="chip">Greedy</span>
+      </div>
+      <div class="go">Mở Câu 2 →</div>
+    </a>
+
+    <a class="card c3" href="sol3.html">
+      <div class="stripe"></div>
+      <div class="top">
+        <div class="badge">3</div>
+        <div>
+          <h3>Câu 3 — Kỹ thuật tối ưu</h3>
+          <div class="level">Mức độ: Khá–Giỏi • Câu phân loại</div>
+        </div>
+      </div>
+      <p class="desc">Two Pointers, chặt nhị phân kết quả, CTDL nâng cao, DP, và toán nâng cao (Miller–Rabin, Pollard's Rho).</p>
+      <div class="topics">
+        <span class="chip">Two Pointers</span>
+        <span class="chip">Binary Search</span>
+        <span class="chip">Sparse Table</span>
+        <span class="chip">Kadane</span>
+        <span class="chip">Map + Prefix</span>
+      </div>
+      <div class="go">Mở Câu 3 →</div>
+    </a>
+
+    <a class="card c4" href="sol4.html">
+      <div class="stripe"></div>
+      <div class="top">
+        <div class="badge">4</div>
+        <div>
+          <h3>Câu 4 — Phân loại xuất sắc</h3>
+          <div class="level">Mức độ: Giỏi • Quyết định giải Nhất–Nhì</div>
+        </div>
+      </div>
+      <p class="desc">DP các loại (Knapsack, Digit DP, String DP), CTDL cao cấp (Deque, Heap+DLL, Fenwick), Intervals &amp; toán vận dụng cao.</p>
+      <div class="topics">
+        <span class="chip">Knapsack / Digit DP</span>
+        <span class="chip">Greedy with Undo</span>
+        <span class="chip">Fenwick Tree</span>
+        <span class="chip">Interval Scheduling</span>
+        <span class="chip">Meet in the Middle</span>
+      </div>
+      <div class="go">Mở Câu 4 →</div>
+    </a>
+
+  </div>
+
+  <footer>
+    <div class="hint">
+      <b>💡 Cách dùng:</b> Học theo thứ tự Câu 1 → 4 để xây nền vững. Trong mỗi trang, dùng <b>mục lục</b> đầu trang để nhảy nhanh tới chủ đề. Muốn in tài liệu: <code>Ctrl/Cmd + P</code> → <i>Save as PDF</i>, nhớ bật <b>"Background graphics"</b> để giữ màu nền các hộp ghi chú.
+    </div>
+    Tài liệu ôn thi HSG Tin học — soạn để giảng dạy đội tuyển.
+  </footer>
+
+</div>
+</body>
+</html>

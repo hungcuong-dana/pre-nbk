@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn thi Chuyên Tin - Câu 4: DP, CTDL nâng cao, Intervals & Toán vận dụng cao</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #1a212b;
+    --panel2: #232c38;
+    --accent: #4fc3f7;
+    --accent2: #ffb74d;
+    --green: #81c784;
+    --red: #e57373;
+    --text: #e6edf3;
+    --muted: #9aa7b4;
+    --border: #2d3947;
+    --code-bg: #0d1117;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 80px; }
+  header.page {
+    text-align: center;
+    padding: 36px 20px;
+    background: linear-gradient(135deg, #1a212b 0%, #232c38 100%);
+    border-radius: 16px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+  }
+  header.page h1 { margin: 0 0 8px; font-size: 30px; color: var(--accent); }
+  header.page p { margin: 4px 0; color: var(--muted); }
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 24px;
+    margin-bottom: 32px;
+  }
+  nav.toc h2 { margin: 0 0 12px; font-size: 18px; color: var(--accent2); }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+  nav.toc ul { margin: 4px 0; }
+  section.group { margin-bottom: 40px; }
+  h2.group-title {
+    font-size: 24px;
+    color: var(--accent);
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 8px;
+    margin-top: 48px;
+  }
+  h3.topic {
+    font-size: 20px;
+    color: var(--accent2);
+    margin-top: 32px;
+    padding: 10px 14px;
+    background: var(--panel);
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+  }
+  h4 { color: var(--green); margin: 20px 0 8px; font-size: 17px; }
+  p { margin: 10px 0; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 16px 0;
+  }
+  .formula {
+    background: var(--panel2);
+    border: 1px dashed var(--accent);
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin: 14px 0;
+    font-size: 18px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .note, .warn, .tip {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-left: 4px solid;
+  }
+  .note { background: #1c2733; border-color: var(--accent); }
+  .warn { background: #2b1f1f; border-color: var(--red); }
+  .tip  { background: #1f2b22; border-color: var(--green); }
+  .note b, .warn b, .tip b { color: var(--accent); }
+  .warn b { color: var(--red); }
+  .tip b { color: var(--green); }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 12px 0;
+  }
+  code { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+  p code, li code, td code {
+    background: var(--panel2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--accent2);
+  }
+  .kw { color: #ff7b72; }
+  .ty { color: #79c0ff; }
+  .fn { color: #d2a8ff; }
+  .st { color: #a5d6ff; }
+  .cm { color: #8b949e; font-style: italic; }
+  .nu { color: #79c0ff; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+  th { background: var(--panel2); color: var(--accent2); }
+  tr:nth-child(even) td { background: #1d2530; }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--panel2);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .complexity { color: var(--green); font-weight: bold; }
+  .bad { color: var(--red); font-weight: bold; }
+  .prob {
+    display: inline-block;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 8px;
+    margin: 2px 4px 2px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  .toc-tag { color: var(--muted); font-size: 13px; }
+
+  /* ============================================================
+     CHẾ ĐỘ IN / XUẤT PDF
+     ============================================================ */
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    @page { margin: 14mm; }
+    body { background: #fff !important; color: #111 !important; font-size: 12pt; line-height: 1.5; }
+    .wrap { max-width: 100%; padding: 0; }
+    header.page { background: #fff !important; border: 1px solid #999 !important; padding: 16px; }
+    header.page h1 { color: #0b5fa5 !important; font-size: 22pt; }
+    header.page p, .toc-tag { color: #444 !important; }
+    nav.toc, .card { background: #fff !important; border: 1px solid #bbb !important; }
+    nav.toc a, nav.toc a:visited { color: #111 !important; }
+    h2.group-title { color: #0b5fa5 !important; border-bottom-color: #0b5fa5 !important; }
+    h3.topic { color: #b5560a !important; background: #f3f3f3 !important; border-left-color: #b5560a !important; }
+    h4 { color: #1c7a32 !important; }
+    p, li, td, th { color: #111 !important; }
+    .formula { background: #f3f6fa !important; border: 1px solid #888 !important; color: #111 !important; }
+    .note { background: #eef4fb !important; border-left-color: #0b5fa5 !important; }
+    .warn { background: #fbeeee !important; border-left-color: #c0392b !important; }
+    .tip  { background: #eef8f0 !important; border-left-color: #1c7a32 !important; }
+    .note b { color: #0b5fa5 !important; }
+    .warn b { color: #c0392b !important; }
+    .tip b  { color: #1c7a32 !important; }
+    pre { background: #f7f7f7 !important; border: 1px solid #aaa !important; font-size: 9.5pt; line-height: 1.45; }
+    pre, code { color: #111 !important; }
+    .kw { color: #b5180e !important; }
+    .ty { color: #0b5fa5 !important; }
+    .fn { color: #6a1b9a !important; }
+    .st { color: #1c6b1c !important; }
+    .nu { color: #0b5fa5 !important; }
+    .cm { color: #6a6a6a !important; }
+    p code, li code, td code { background: #eee !important; color: #b5560a !important; border: 1px solid #ddd; }
+    table { font-size: 10pt; }
+    th { background: #e8e8e8 !important; color: #111 !important; }
+    th, td { border: 1px solid #888 !important; }
+    tr:nth-child(even) td { background: #f3f3f3 !important; }
+    .complexity { color: #1c7a32 !important; }
+    .bad { color: #c0392b !important; }
+    .badge, .prob { background: #f0f0f0 !important; border: 1px solid #aaa !important; color: #333 !important; }
+    hr { border-top-color: #aaa !important; }
+    pre, table, .formula { page-break-inside: avoid; }
+    .card, .note, .warn, .tip { page-break-inside: avoid; }
+    h2.group-title, h3.topic, h4 { page-break-after: avoid; }
+    a { color: inherit !important; text-decoration: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="page">
+  <h1>🏆 Ôn thi chuyên Tin — Tuyển tập Câu 4</h1>
+  <p>Câu phân loại xuất sắc • Quyết định giải Nhất – Nhì</p>
+  <p class="toc-tag">DP các loại • CTDL nâng cao • Intervals/Scheduling • Toán vận dụng cao</p>
+</header>
+
+<nav class="toc">
+  <h2>🗂️ Mục lục</h2>
+  <ol>
+    <li><a href="#g1"><b>Quy hoạch động (DP)</b></a>
+      <ul>
+        <li><a href="#t1">1.1 Cái túi (Knapsack DP)</a></li>
+        <li><a href="#t2">1.2 DP chữ số (Digit DP)</a></li>
+        <li><a href="#t3">1.3 DP trên xâu (Palindrome)</a></li>
+        <li><a href="#t4">1.4 DP trên lưới 2D</a></li>
+      </ul>
+    </li>
+    <li><a href="#g2"><b>Cấu trúc dữ liệu nâng cao</b></a>
+      <ul>
+        <li><a href="#t5">2.1 Deque &amp; Sliding Window Min/Max</a></li>
+        <li><a href="#t6">2.2 Priority Queue &amp; Tham lam có hoàn tác</a></li>
+        <li><a href="#t7">2.3 Fenwick / Segment Tree</a></li>
+        <li><a href="#t8">2.4 Stack &amp; quy đổi +1/−1</a></li>
+        <li><a href="#t9">2.5 Mảng hiệu số (Difference Array)</a></li>
+      </ul>
+    </li>
+    <li><a href="#g3"><b>Tập hợp (Intervals) &amp; Hai con trỏ nâng cao</b></a>
+      <ul>
+        <li><a href="#t10">3.1 Hợp nhất khoảng &amp; Lập lịch</a></li>
+        <li><a href="#t11">3.2 Hai con trỏ + Prefix Max/Min</a></li>
+      </ul>
+    </li>
+    <li><a href="#g4"><b>Toán &amp; Lý thuyết số vận dụng cao</b></a>
+      <ul>
+        <li><a href="#t12">4.1 Modulo &amp; nghịch đảo modulo</a></li>
+        <li><a href="#t13">4.2 Định lý Wilson</a></li>
+        <li><a href="#t14">4.3 Bất đẳng thức Cauchy (AM-GM)</a></li>
+        <li><a href="#t15">4.4 Chia đôi tìm kiếm (Meet in the Middle)</a></li>
+      </ul>
+    </li>
+    <li><a href="#advice"><b>💡 Lời khuyên tổng ôn Câu 4</b></a></li>
+  </ol>
+</nav>
+
+<div class="note"><b>Đặc điểm Câu 4:</b> Câu <b>phân loại xuất sắc</b>, quyết định giải Nhất–Nhì. Vét cạn &amp; tham lam cơ bản gần như vô dụng. Bắt buộc dùng <b>DP</b>, <b>cấu trúc dữ liệu nâng cao</b>, và thuật toán tối ưu trên tập hợp. Mục tiêu độ phức tạp thường là <span class="complexity">O(N log N)</span> hoặc <span class="complexity">O(N)</span>.</div>
+
+<!-- ============================================================= -->
+<!-- NHÓM 1: DP -->
+<!-- ============================================================= -->
+<section class="group" id="g1">
+<h2 class="group-title">1. Quy hoạch động (Dynamic Programming)</h2>
+<div class="note"><b>Cốt lõi DP:</b> ① Định nghĩa <b>trạng thái</b> (dp[...] nghĩa là gì) → ② Tìm <b>công thức truy hồi</b> (dp hiện tại từ dp trước) → ③ Xác định <b>điều kiện cơ sở</b> và <b>thứ tự tính</b>. Học sinh viết rõ 3 điều này ra giấy trước khi code.</div>
+
+<!-- 1.1 -->
+<h3 class="topic" id="t1">1.1 Quy hoạch động Cái túi (Knapsack DP)</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Bài toán cái túi 0/1:</b> có N vật phẩm, vật i nặng <code>w[i]</code> giá trị <code>v[i]</code>. Chọn tập vật sao cho tổng trọng lượng ≤ W và tổng giá trị lớn nhất.</p>
+<div class="formula">dp[j] = max(dp[j], dp[j − w[i]] + v[i])</div>
+<p><b>Mẹo tối ưu bộ nhớ:</b> dùng mảng 1 chiều <code>dp[]</code>, duyệt trọng lượng <b>j từ lớn về nhỏ</b> để mỗi vật chỉ dùng 1 lần.</p>
+<p><b>Biến thể "tổng đúng bằng T":</b> dp là boolean "có đạt được tổng j không", hoặc đếm số cách.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Chọn đồ chơi (Điện Biên): giá trị lớn nhất, trọng lượng ≤ j</span>
+<span class="prob">Chia kẹo (Phú Thọ): số hộp tối đa để tổng đúng = T</span>
+<span class="prob">Chính phương (Nam Định): số cách chọn k số chính phương tổng = S</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Cái túi 0/1: giá trị lớn nhất, trọng lượng &lt;= W (Điện Biên) ======</span>
+<span class="ty">long long</span> <span class="fn">knapsack</span>(vector&lt;<span class="ty">int</span>&gt;&amp; w, vector&lt;<span class="ty">long long</span>&gt;&amp; v, <span class="ty">int</span> W) {
+    vector&lt;<span class="ty">long long</span>&gt; dp(W + <span class="nu">1</span>, <span class="nu">0</span>);
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; (<span class="ty">int</span>)w.<span class="fn">size</span>(); i++)
+        <span class="kw">for</span> (<span class="ty">int</span> j = W; j &gt;= w[i]; j--)   <span class="cm">// j giảm dần -> mỗi vật 1 lần</span>
+            dp[j] = max(dp[j], dp[j - w[i]] + v[i]);
+    <span class="kw">return</span> dp[W];
+}
+
+<span class="cm">// ====== Số hộp kẹo TỐI ĐA để tổng ĐÚNG BẰNG T (Phú Thọ) ======</span>
+<span class="cm">// dp[j] = số hộp nhiều nhất để đạt tổng j; -1 nếu không đạt được.</span>
+<span class="ty">int</span> <span class="fn">maxBoxes</span>(vector&lt;<span class="ty">int</span>&gt;&amp; a, <span class="ty">int</span> T) {
+    vector&lt;<span class="ty">int</span>&gt; dp(T + <span class="nu">1</span>, -<span class="nu">1</span>);
+    dp[<span class="nu">0</span>] = <span class="nu">0</span>;                          <span class="cm">// tổng 0 cần 0 hộp</span>
+    <span class="kw">for</span> (<span class="ty">int</span> x : a)
+        <span class="kw">for</span> (<span class="ty">int</span> j = T; j &gt;= x; j--)
+            <span class="kw">if</span> (dp[j - x] != -<span class="nu">1</span>)
+                dp[j] = max(dp[j], dp[j - x] + <span class="nu">1</span>);
+    <span class="kw">return</span> dp[T];                       <span class="cm">// -1 nếu không thể tạo tổng T</span>
+}
+
+<span class="cm">// ====== Đếm số cách chọn k số chính phương có tổng = S (Nam Định) ======</span>
+<span class="cm">// dp[j][c] = số cách đạt tổng j dùng đúng c số. Dùng các số chính phương &lt;= S.</span>
+<span class="ty">long long</span> <span class="fn">countWays</span>(<span class="ty">int</span> S, <span class="ty">int</span> k) {
+    vector&lt;<span class="ty">int</span>&gt; squares;
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">1</span>; i*i &lt;= S; i++) squares.<span class="fn">push_back</span>(i*i);
+    vector&lt;vector&lt;<span class="ty">long long</span>&gt;&gt; dp(S+<span class="nu">1</span>, vector&lt;<span class="ty">long long</span>&gt;(k+<span class="nu">1</span>, <span class="nu">0</span>));
+    dp[<span class="nu">0</span>][<span class="nu">0</span>] = <span class="nu">1</span>;
+    <span class="kw">for</span> (<span class="ty">int</span> sq : squares)
+        <span class="kw">for</span> (<span class="ty">int</span> j = S; j &gt;= sq; j--)
+            <span class="kw">for</span> (<span class="ty">int</span> c = <span class="nu">1</span>; c &lt;= k; c++)
+                dp[j][c] += dp[j - sq][c - <span class="nu">1</span>];
+    <span class="kw">return</span> dp[S][k];
+}</pre>
+<div class="warn"><b>Thứ tự duyệt quyết định loại túi:</b> j <b>giảm</b> = mỗi vật dùng 1 lần (0/1 knapsack). j <b>tăng</b> = mỗi vật dùng vô hạn lần (unbounded knapsack). Đảo nhầm là sai bản chất bài.</div>
+
+<!-- 1.2 -->
+<h3 class="topic" id="t2">1.2 Quy hoạch động chữ số (Digit DP)</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Mục đích:</b> đếm số lượng số thỏa tính chất trong đoạn [A, B] với A, B lên tới 10¹⁵–10¹⁸. Không thể duyệt từng số.</p>
+<p><b>Kỹ thuật:</b> đếm cho [0, X] bằng <code>count(X)</code>, rồi kết quả = <code>count(B) − count(A−1)</code>. Xây số theo từng chữ số từ trái sang phải.</p>
+<p><b>Các trạng thái thường lưu:</b></p>
+<ul>
+<li><code>pos</code>: vị trí chữ số đang xét</li>
+<li><code>tight</code>: còn đang "bám sát" mốc X không (giới hạn chữ số tiếp theo)</li>
+<li><code>prev</code>: chữ số liền trước (cho ràng buộc như "giảm dần")</li>
+<li><code>started</code>: đã bắt đầu số chưa (xử lý số 0 vô nghĩa đầu)</li>
+</ul>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Câu 4 (Ninh Bình): đếm "số cực đại" (chữ số không tăng) trong [A,B], tới 10¹⁵</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Đếm "số cực đại" (các chữ số không tăng dần) trong [0, X] (Ninh Bình) ======</span>
+<span class="cm">// "không tăng": chữ số sau &lt;= chữ số trước. VD: 9931, 5500.</span>
+<span class="ty">string</span> num;
+<span class="cm">// LƯU Ý: prev có thể = 10 (sentinel "chưa bắt đầu") -> prev+1 = 11,</span>
+<span class="cm">// nên chiều thứ 2 phải có kích thước 12 (chỉ số 0..11), KHÔNG phải 11.</span>
+<span class="ty">long long</span> memo[<span class="nu">20</span>][<span class="nu">12</span>][<span class="nu">2</span>][<span class="nu">2</span>]; <span class="cm">// [pos][prev+1][tight][started]</span>
+
+<span class="ty">long long</span> <span class="fn">dp</span>(<span class="ty">int</span> pos, <span class="ty">int</span> prev, <span class="ty">int</span> tight, <span class="ty">int</span> started) {
+    <span class="kw">if</span> (pos == (<span class="ty">int</span>)num.<span class="fn">size</span>()) <span class="kw">return</span> <span class="nu">1</span>; <span class="cm">// tạo xong 1 số hợp lệ</span>
+    <span class="ty">long long</span>&amp; res = memo[pos][prev+<span class="nu">1</span>][tight][started];
+    <span class="kw">if</span> (res != -<span class="nu">1</span>) <span class="kw">return</span> res;
+    res = <span class="nu">0</span>;
+    <span class="ty">int</span> hi = tight ? (num[pos] - <span class="st">'0'</span>) : <span class="nu">9</span>; <span class="cm">// giới hạn chữ số tại pos</span>
+    <span class="kw">for</span> (<span class="ty">int</span> d = <span class="nu">0</span>; d &lt;= hi; d++) {
+        <span class="kw">if</span> (started &amp;&amp; d &gt; prev) <span class="kw">continue</span>;   <span class="cm">// vi phạm "không tăng"</span>
+        <span class="ty">int</span> nStarted = started || (d &gt; <span class="nu">0</span>);
+        <span class="ty">int</span> nPrev = nStarted ? d : <span class="nu">10</span>;     <span class="cm">// chưa bắt đầu -> prev "vô cực"</span>
+        res += <span class="fn">dp</span>(pos+<span class="nu">1</span>, nPrev, tight &amp;&amp; (d == hi), nStarted);
+    }
+    <span class="kw">return</span> res;
+}
+
+<span class="ty">long long</span> <span class="fn">count</span>(<span class="ty">long long</span> X) {
+    <span class="kw">if</span> (X &lt; <span class="nu">0</span>) <span class="kw">return</span> <span class="nu">0</span>;
+    num = to_string(X);
+    memset(memo, -<span class="nu">1</span>, <span class="kw">sizeof</span>(memo));
+    <span class="kw">return</span> <span class="fn">dp</span>(<span class="nu">0</span>, <span class="nu">10</span>, <span class="nu">1</span>, <span class="nu">0</span>);
+}
+<span class="cm">// Đáp án cho [A, B] = count(B) - count(A - 1)</span></pre>
+<div class="tip"><b>Khi nào dùng Digit DP?</b> Khi đề "đếm số trong [A,B] thỏa tính chất trên chữ số" và A,B quá lớn để duyệt (≥ 10⁹). Khung trên gần như dùng lại được cho mọi bài, chỉ đổi điều kiện trong vòng <code>for d</code>.</div>
+
+<!-- 1.3 -->
+<h3 class="topic" id="t3">1.3 Quy hoạch động trên xâu (String DP)</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Số ký tự ít nhất cần chèn để xâu thành palindrome:</b> trạng thái <code>f[i][j]</code> = số chèn tối thiểu để đoạn s[i..j] thành đối xứng.</p>
+<div class="formula">Nếu s[i]==s[j]: f[i][j] = f[i+1][j−1]<br>Ngược lại: f[i][j] = 1 + min(f[i+1][j], f[i][j−1])</div>
+<p>Duyệt theo độ dài đoạn tăng dần. Độ phức tạp <span class="complexity">O(N²)</span>.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Xâu đối xứng (Bến Tre): số ký tự ít nhất cần chèn → palindrome</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Số ký tự ít nhất cần chèn để s thành palindrome (Bến Tre) ======</span>
+<span class="ty">int</span> <span class="fn">minInsertions</span>(<span class="ty">string</span> s) {
+    <span class="ty">int</span> n = s.<span class="fn">size</span>();
+    vector&lt;vector&lt;<span class="ty">int</span>&gt;&gt; f(n, vector&lt;<span class="ty">int</span>&gt;(n, <span class="nu">0</span>));
+    <span class="cm">// len = 1 -> f = 0 (đã đối xứng). Tính len từ 2 trở lên.</span>
+    <span class="kw">for</span> (<span class="ty">int</span> len = <span class="nu">2</span>; len &lt;= n; len++)
+        <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i + len - <span class="nu">1</span> &lt; n; i++) {
+            <span class="ty">int</span> j = i + len - <span class="nu">1</span>;
+            <span class="kw">if</span> (s[i] == s[j])
+                f[i][j] = (len == <span class="nu">2</span>) ? <span class="nu">0</span> : f[i+<span class="nu">1</span>][j-<span class="nu">1</span>];
+            <span class="kw">else</span>
+                f[i][j] = <span class="nu">1</span> + min(f[i+<span class="nu">1</span>][j], f[i][j-<span class="nu">1</span>]);
+        }
+    <span class="kw">return</span> f[<span class="nu">0</span>][n-<span class="nu">1</span>];
+}</pre>
+
+<!-- 1.4 -->
+<h3 class="topic" id="t4">1.4 Quy hoạch động trên lưới 2D</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Đường đi chi phí nhỏ nhất trên lưới m×n</b> (chỉ đi phải/xuống): <code>dp[i][j]</code> = chi phí nhỏ nhất tới ô (i,j).</p>
+<div class="formula">dp[i][j] = cost[i][j] + min(dp[i−1][j], dp[i][j−1])</div>
+<p>Trong bài "Robot" — trọng số mỗi ô là <b>tổng các ước</b> của giá trị ô đó → tiền xử lý bằng sàng ước số trước.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Robot di chuyển (Hải Phòng): đường chi phí nhỏ nhất, trọng số = tổng ước</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Đường đi chi phí nhỏ nhất trên lưới (Hải Phòng) ======</span>
+<span class="cm">// w[i][j] = tổng các ước của giá trị ô (tiền xử lý bằng sàng ước số).</span>
+<span class="ty">long long</span> <span class="fn">minPath</span>(vector&lt;vector&lt;<span class="ty">long long</span>&gt;&gt;&amp; w) {
+    <span class="ty">int</span> m = w.<span class="fn">size</span>(), n = w[<span class="nu">0</span>].<span class="fn">size</span>();
+    vector&lt;vector&lt;<span class="ty">long long</span>&gt;&gt; dp(m, vector&lt;<span class="ty">long long</span>&gt;(n, <span class="nu">0</span>));
+    dp[<span class="nu">0</span>][<span class="nu">0</span>] = w[<span class="nu">0</span>][<span class="nu">0</span>];
+    <span class="kw">for</span> (<span class="ty">int</span> j = <span class="nu">1</span>; j &lt; n; j++) dp[<span class="nu">0</span>][j] = dp[<span class="nu">0</span>][j-<span class="nu">1</span>] + w[<span class="nu">0</span>][j];
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">1</span>; i &lt; m; i++) dp[i][<span class="nu">0</span>] = dp[i-<span class="nu">1</span>][<span class="nu">0</span>] + w[i][<span class="nu">0</span>];
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">1</span>; i &lt; m; i++)
+        <span class="kw">for</span> (<span class="ty">int</span> j = <span class="nu">1</span>; j &lt; n; j++)
+            dp[i][j] = w[i][j] + min(dp[i-<span class="nu">1</span>][j], dp[i][j-<span class="nu">1</span>]);
+    <span class="kw">return</span> dp[m-<span class="nu">1</span>][n-<span class="nu">1</span>];
+}
+
+<span class="cm">// Sàng tổng các ước: sumDiv[x] = tổng mọi ước của x (chuẩn bị trọng số)</span>
+<span class="kw">void</span> <span class="fn">divisorSumSieve</span>(<span class="ty">int</span> MX, vector&lt;<span class="ty">long long</span>&gt;&amp; sumDiv) {
+    sumDiv.<span class="fn">assign</span>(MX + <span class="nu">1</span>, <span class="nu">0</span>);
+    <span class="kw">for</span> (<span class="ty">int</span> d = <span class="nu">1</span>; d &lt;= MX; d++)
+        <span class="kw">for</span> (<span class="ty">int</span> x = d; x &lt;= MX; x += d)
+            sumDiv[x] += d;   <span class="cm">// d là ước của x</span>
+}</pre>
+</section>
+
+<!-- ============================================================= -->
+<!-- NHÓM 2: CTDL NÂNG CAO -->
+<!-- ============================================================= -->
+<section class="group" id="g2">
+<h2 class="group-title">2. Cấu trúc dữ liệu nâng cao</h2>
+<div class="note">Câu 4 ép thời gian xuống O(N log N) hoặc O(N) → phải dùng CTDL để <b>duy trì trạng thái</b> thay vì tính lại bằng vòng lặp.</div>
+
+<!-- 2.1 -->
+<h3 class="topic" id="t5">2.1 Hàng đợi hai đầu (Deque) &amp; Sliding Window Min/Max</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Sliding Window Maximum/Minimum:</b> tìm min/max của mọi cửa sổ độ dài cố định (hoặc đoạn [j−q, j−p]) trong <span class="complexity">O(N)</span> bằng deque.</p>
+<p><b>Ý tưởng deque đơn điệu:</b> giữ deque các <b>chỉ số</b> mà giá trị tăng dần (cho min). Khi thêm phần tử mới, loại bỏ từ cuối những phần tử lớn hơn nó (vô dụng). Đầu deque luôn là min của cửa sổ.</p>
+<p><b>Ứng dụng kinh điển:</b> "đoạn con tổng lớn nhất với độ dài trong [p, q]" → dùng prefix sum, với mỗi j cần min của S trong cửa sổ [j−q, j−p] → deque.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Đoạn con lớn nhất (Hà Tĩnh): deque giữ min prefix trong cửa sổ [j−q, j−p]</span>
+<span class="prob">Vùng sáng ảnh (Vinh): Max lưới 2D bằng deque 2 pha ngang–dọc</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Đoạn con tổng lớn nhất, độ dài trong [p, q] (Hà Tĩnh) ======</span>
+<span class="cm">// S[i] = prefix sum. Tổng đoạn (j-len, j] = S[j]-S[j-len].</span>
+<span class="cm">// Với mỗi j, muốn S[j-len] NHỎ NHẤT, len in [p,q] -> j-len in [j-q, j-p].</span>
+<span class="ty">long long</span> <span class="fn">maxSubLenRange</span>(vector&lt;<span class="ty">long long</span>&gt;&amp; S, <span class="ty">int</span> p, <span class="ty">int</span> q) {
+    <span class="ty">int</span> n = S.<span class="fn">size</span>() - <span class="nu">1</span>;
+    deque&lt;<span class="ty">int</span>&gt; dq;            <span class="cm">// chỉ số i với S[i] tăng dần</span>
+    <span class="ty">long long</span> best = LLONG_MIN;
+    <span class="kw">for</span> (<span class="ty">int</span> j = p; j &lt;= n; j++) {
+        <span class="ty">int</span> idx = j - p;         <span class="cm">// chỉ số mới được phép dùng làm S[l]</span>
+        <span class="kw">while</span> (!dq.<span class="fn">empty</span>() &amp;&amp; S[dq.<span class="fn">back</span>()] &gt;= S[idx]) dq.<span class="fn">pop_back</span>();
+        dq.<span class="fn">push_back</span>(idx);
+        <span class="kw">while</span> (!dq.<span class="fn">empty</span>() &amp;&amp; dq.<span class="fn">front</span>() &lt; j - q) dq.<span class="fn">pop_front</span>(); <span class="cm">// hết hạn</span>
+        best = max(best, S[j] - S[dq.<span class="fn">front</span>()]); <span class="cm">// trừ min prefix</span>
+    }
+    <span class="kw">return</span> best;
+}
+
+<span class="cm">// ====== Sliding Window Maximum cơ bản (cửa sổ độ dài k) ======</span>
+vector&lt;<span class="ty">int</span>&gt; <span class="fn">slidingMax</span>(vector&lt;<span class="ty">int</span>&gt;&amp; a, <span class="ty">int</span> k) {
+    deque&lt;<span class="ty">int</span>&gt; dq; vector&lt;<span class="ty">int</span>&gt; res;
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; (<span class="ty">int</span>)a.<span class="fn">size</span>(); i++) {
+        <span class="kw">while</span> (!dq.<span class="fn">empty</span>() &amp;&amp; a[dq.<span class="fn">back</span>()] &lt;= a[i]) dq.<span class="fn">pop_back</span>();
+        dq.<span class="fn">push_back</span>(i);
+        <span class="kw">if</span> (dq.<span class="fn">front</span>() &lt;= i - k) dq.<span class="fn">pop_front</span>();
+        <span class="kw">if</span> (i &gt;= k - <span class="nu">1</span>) res.<span class="fn">push_back</span>(a[dq.<span class="fn">front</span>()]);
+    }
+    <span class="kw">return</span> res;
+}</pre>
+<div class="warn"><b>Vùng sáng ảnh (2D):</b> chạy sliding window max theo từng <b>hàng</b> trước (được mảng tạm), rồi chạy tiếp theo từng <b>cột</b> trên mảng tạm. Tổng O(m·n). Đây là kỹ thuật tách bài 2D thành 2 lần 1D.</div>
+
+<!-- 2.2 -->
+<h3 class="topic" id="t6">2.2 Priority Queue &amp; Tham lam có hoàn tác (Greedy with Undo)</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Bài "chọn k phần tử không kề nhau, tổng lớn nhất":</b> kỹ thuật <b>"trend"</b> những năm gần đây. DP O(N²) sẽ TLE → dùng Priority Queue + Doubly Linked List.</p>
+<p><b>Ý tưởng "hoàn tác":</b> mỗi bước lấy phần tử lớn nhất <code>A[u]</code> từ heap. Nhưng vì không được chọn 2 phần tử kề nhau, ta "gộp" <code>A[L], A[u], A[R]</code> (hai hàng xóm) thành một phần tử ảo mới trị giá <code>A[L] + A[R] − A[u]</code> rồi đẩy lại vào heap.</p>
+<div class="formula">Giá trị gộp = A[L] + A[R] − A[u]</div>
+<p>Ý nghĩa: nếu sau này chọn phần tử gộp này, tức là "đổi ý" — bỏ A[u], lấy A[L] và A[R] thay thế. Đây chính là cơ chế <b>hoàn tác</b> lựa chọn trước đó.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Chọn SELECT (Vĩnh Phúc): k phần tử không kề nhau, tổng lớn nhất</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Chọn k phần tử KHÔNG KỀ NHAU, tổng lớn nhất (Vĩnh Phúc) ======</span>
+<span class="cm">// Dùng doubly linked list (L[], R[]) + max-heap. Mỗi lần lấy max,</span>
+<span class="cm">// gộp 3 phần tử L-u-R thành phần tử ảo A[L]+A[R]-A[u] để cho phép hoàn tác.</span>
+<span class="ty">long long</span> <span class="fn">selectK</span>(vector&lt;<span class="ty">long long</span>&gt; a, <span class="ty">int</span> k) {
+    <span class="ty">int</span> n = a.<span class="fn">size</span>();
+    vector&lt;<span class="ty">int</span>&gt; L(n), R(n);
+    vector&lt;<span class="kw">bool</span>&gt; dead(n, <span class="kw">false</span>);
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; n; i++) { L[i] = i - <span class="nu">1</span>; R[i] = i + <span class="nu">1</span>; }
+    <span class="cm">// heap chứa (giá trị, chỉ số)</span>
+    priority_queue&lt;pair&lt;<span class="ty">long long</span>,<span class="ty">int</span>&gt;&gt; pq;
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; n; i++) pq.<span class="fn">push</span>({a[i], i});
+
+    <span class="ty">long long</span> ans = <span class="nu">0</span>;
+    <span class="kw">while</span> (k--) {
+        <span class="kw">while</span> (!pq.<span class="fn">empty</span>() &amp;&amp; dead[pq.<span class="fn">top</span>().second]) pq.<span class="fn">pop</span>(); <span class="cm">// bỏ phần tử đã chết</span>
+        <span class="ty">long long</span> val = pq.<span class="fn">top</span>().first; <span class="cm">// C++14: dùng .first/.second, KHÔNG dùng auto[...]</span>
+        <span class="ty">int</span> u = pq.<span class="fn">top</span>().second;
+        pq.<span class="fn">pop</span>();
+        ans += val;
+        <span class="ty">int</span> l = L[u], r = R[u];
+        <span class="cm">// gộp: A[u] = A[l] + A[r] - A[u]</span>
+        a[u] = (l &gt;= <span class="nu">0</span> ? a[l] : (<span class="ty">long long</span>)-<span class="nu">1e18</span>)
+             + (r &lt; n ? a[r] : (<span class="ty">long long</span>)-<span class="nu">1e18</span>) - val;
+        <span class="cm">// xóa l, r khỏi linked list; nối lại quanh u</span>
+        <span class="kw">if</span> (l &gt;= <span class="nu">0</span>) { dead[l] = <span class="kw">true</span>; L[u] = L[l]; <span class="kw">if</span> (L[l] &gt;= <span class="nu">0</span>) R[L[l]] = u; }
+        <span class="kw">if</span> (r &lt; n)  { dead[r] = <span class="kw">true</span>; R[u] = R[r]; <span class="kw">if</span> (R[r] &lt; n) L[R[r]] = u; }
+        <span class="cm">// nếu u ở mép (không có l hoặc r) thì không thể hoàn tác -> để val cực nhỏ</span>
+        pq.<span class="fn">push</span>({a[u], u});
+    }
+    <span class="kw">return</span> ans;
+}</pre>
+<div class="tip"><b>Nhận diện dạng này:</b> "chọn k phần tử không kề nhau / không liền kề, tổng lớn nhất" với N lớn (10⁵–10⁶) → nghĩ ngay đến Greedy-with-Undo bằng heap + linked list. Cứu rất nhiều bài tưởng phải DP O(N²).</div>
+
+<!-- 2.3 -->
+<h3 class="topic" id="t7">2.3 Cây Fenwick (BIT) / Segment Tree</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Fenwick Tree (BIT):</b> cập nhật điểm + truy vấn tổng tiền tố trong <span class="complexity">O(log N)</span>. Dùng để đếm phân phối, đếm số cặp nghịch thế, đếm "đã gặp bao nhiêu phần tử nhỏ hơn".</p>
+<p>Có 2 dạng: <b>cập nhật điểm – truy vấn đoạn</b> (cơ bản) và <b>cập nhật đoạn – truy vấn điểm</b> (dùng difference + BIT).</p>
+<p>Trong bài "Lời chào" — đếm số lần gặp nhau của các con kiến đi ngược chiều = đếm cặp giao nhau → quy về đếm nghịch thế bằng Fenwick.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Lời chào (Hà Nội CSP): Fenwick đếm số lần kiến gặp nhau</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Fenwick Tree (Binary Indexed Tree) ======</span>
+<span class="kw">struct</span> Fenwick {
+    <span class="ty">int</span> n;
+    vector&lt;<span class="ty">long long</span>&gt; bit;
+    <span class="fn">Fenwick</span>(<span class="ty">int</span> n) : n(n), bit(n + <span class="nu">1</span>, <span class="nu">0</span>) {}
+    <span class="kw">void</span> <span class="fn">update</span>(<span class="ty">int</span> i, <span class="ty">long long</span> v) {     <span class="cm">// cộng v vào vị trí i</span>
+        <span class="kw">for</span> (; i &lt;= n; i += i &amp; (-i)) bit[i] += v;
+    }
+    <span class="ty">long long</span> <span class="fn">query</span>(<span class="ty">int</span> i) {              <span class="cm">// tổng [1..i]</span>
+        <span class="ty">long long</span> s = <span class="nu">0</span>;
+        <span class="kw">for</span> (; i &gt; <span class="nu">0</span>; i -= i &amp; (-i)) s += bit[i];
+        <span class="kw">return</span> s;
+    }
+    <span class="ty">long long</span> <span class="fn">query</span>(<span class="ty">int</span> l, <span class="ty">int</span> r) { <span class="kw">return</span> <span class="fn">query</span>(r) - <span class="fn">query</span>(l - <span class="nu">1</span>); }
+};
+
+<span class="cm">// ====== Đếm số cặp nghịch thế (i&lt;j nhưng a[i]&gt;a[j]) bằng Fenwick ======</span>
+<span class="cm">// Mẫu đếm "kiến gặp nhau". Nén tọa độ giá trị nếu lớn.</span>
+<span class="ty">long long</span> <span class="fn">countInversions</span>(vector&lt;<span class="ty">int</span>&gt;&amp; a, <span class="ty">int</span> MAXV) {
+    Fenwick fw(MAXV);
+    <span class="ty">long long</span> inv = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="ty">int</span> i = (<span class="ty">int</span>)a.<span class="fn">size</span>() - <span class="nu">1</span>; i &gt;= <span class="nu">0</span>; i--) {
+        inv += fw.<span class="fn">query</span>(a[i] - <span class="nu">1</span>);   <span class="cm">// số phần tử nhỏ hơn a[i] đã thấy bên phải</span>
+        fw.<span class="fn">update</span>(a[i], <span class="nu">1</span>);
+    }
+    <span class="kw">return</span> inv;
+}</pre>
+
+<!-- 2.4 -->
+<h3 class="topic" id="t8">2.4 Ngăn xếp (Stack) &amp; quy đổi +1/−1</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Bài "Tần số" (Thanh Hóa):</b> tìm khoảng cách lớn nhất <code>j − i</code> sao cho <code>P[j] > P[i]</code> (P là prefix sum sau khi quy đổi +1/−1).</p>
+<p><b>Kỹ thuật:</b> ① quy đổi phần tử thỏa thành +1, vi phạm thành −1 → bài về "tìm đoạn có tổng dương dài nhất". ② Dùng <b>stack lưu các chỉ số có P giảm dần ngặt</b> (ứng viên cho i), sau đó duyệt từ phải sang trái, với mỗi j pop khỏi stack mọi i thỏa P[j] > P[i] để cập nhật khoảng cách lớn nhất.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Tần số (Thanh Hóa): prefix +1/−1 + stack chỉ số giảm dần, tìm max j−i với P[j]>P[i]</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Khoảng cách lớn nhất j-i sao cho P[j] &gt; P[i] (Tần số - Thanh Hóa) ======</span>
+<span class="cm">// P[] là mảng cộng dồn (đã quy đổi +1/-1). Tìm max (j - i) với P[j] &gt; P[i].</span>
+<span class="ty">int</span> <span class="fn">maxWidth</span>(vector&lt;<span class="ty">int</span>&gt;&amp; P) {
+    <span class="ty">int</span> n = P.<span class="fn">size</span>();
+    <span class="cm">// Bước 1: stack các chỉ số i mà P giảm dần ngặt (ứng viên trái)</span>
+    stack&lt;<span class="ty">int</span>&gt; st;
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; n; i++)
+        <span class="kw">if</span> (st.<span class="fn">empty</span>() || P[st.<span class="fn">top</span>()] &gt; P[i]) st.<span class="fn">push</span>(i);
+    <span class="cm">// Bước 2: duyệt j từ phải sang, pop mọi i thỏa P[j] &gt; P[i]</span>
+    <span class="ty">int</span> best = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="ty">int</span> j = n - <span class="nu">1</span>; j &gt;= <span class="nu">0</span>; j--)
+        <span class="kw">while</span> (!st.<span class="fn">empty</span>() &amp;&amp; P[st.<span class="fn">top</span>()] &lt; P[j]) {
+            best = max(best, j - st.<span class="fn">top</span>());
+            st.<span class="fn">pop</span>();
+        }
+    <span class="kw">return</span> best;
+}</pre>
+
+<!-- 2.5 -->
+<h3 class="topic" id="t9">2.5 Mảng hiệu số (Difference Array)</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p>Cộng val vào cả đoạn [L, R] trong O(1) bằng <code>diff[L] += val; diff[R+1] −= val;</code>. Sau khi xử lý hết, lấy tổng cộng dồn để khôi phục. Với Q truy vấn → tổng <span class="complexity">O(N + Q)</span>.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Số cameras (Quảng Trị): +1 trên các đoạn [L,R], 10⁵ truy vấn</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Đánh dấu camera trên các đoạn [L,R] rồi đếm (Quảng Trị) ======</span>
+vector&lt;<span class="ty">long long</span>&gt; <span class="fn">applyRanges</span>(<span class="ty">int</span> n, vector&lt;pair&lt;<span class="ty">int</span>,<span class="ty">int</span>&gt;&gt;&amp; ranges) {
+    vector&lt;<span class="ty">long long</span>&gt; diff(n + <span class="nu">2</span>, <span class="nu">0</span>);
+    <span class="kw">for</span> (<span class="kw">auto</span>&amp; p : ranges) {     <span class="cm">// C++14: dùng .first/.second thay auto[L,R]</span>
+        <span class="ty">int</span> L = p.first, R = p.second;
+        diff[L] += <span class="nu">1</span>;
+        diff[R + <span class="nu">1</span>] -= <span class="nu">1</span>;
+    }
+    vector&lt;<span class="ty">long long</span>&gt; cover(n + <span class="nu">1</span>, <span class="nu">0</span>);
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">1</span>; i &lt;= n; i++)
+        cover[i] = cover[i-<span class="nu">1</span>] + diff[i]; <span class="cm">// số camera phủ vị trí i</span>
+    <span class="kw">return</span> cover;
+}</pre>
+</section>
+
+<!-- ============================================================= -->
+<!-- NHÓM 3: INTERVALS -->
+<!-- ============================================================= -->
+<section class="group" id="g3">
+<h2 class="group-title">3. Tập hợp (Intervals) &amp; Hai con trỏ nâng cao</h2>
+
+<!-- 3.1 -->
+<h3 class="topic" id="t10">3.1 Hợp nhất khoảng (Interval Merging) &amp; Lập lịch</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Hợp nhất khoảng chồng lấn:</b> sắp xếp các đoạn theo <b>điểm bắt đầu</b>, duyệt và gộp đoạn nếu chồng lên đoạn hiện tại. Dùng để tính phần đã phủ / chưa phủ.</p>
+<p><b>Lập lịch (chọn nhiều đoạn không giao nhau nhất):</b> sắp xếp theo <b>điểm kết thúc tăng dần</b>, tham lam chọn đoạn kết thúc sớm nhất còn hợp lệ. Đây là bài "Activity Selection" kinh điển — greedy theo điểm kết thúc luôn tối ưu.</p>
+<div class="warn"><b>Khác biệt then chốt:</b> merge → sort theo <b>điểm đầu</b>. Lập lịch chọn max đoạn rời nhau → sort theo <b>điểm cuối</b>. Nhầm là sai ngay.</div>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Sơn tường (Kon Tum): hợp nhất 10⁵ đoạn trên tường dài 10⁹, đếm phần chưa sơn</span>
+<span class="prob">Rô bốt (Lâm Đồng): chọn tập khoảng không giao nhau lớn nhất</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Hợp nhất đoạn, đếm phần CHƯA phủ trên [1, W] (Sơn tường - Kon Tum) ======</span>
+<span class="ty">long long</span> <span class="fn">uncoveredLength</span>(vector&lt;pair&lt;<span class="ty">long long</span>,<span class="ty">long long</span>&gt;&gt; segs, <span class="ty">long long</span> W) {
+    sort(segs.<span class="fn">begin</span>(), segs.<span class="fn">end</span>());   <span class="cm">// theo điểm bắt đầu</span>
+    <span class="ty">long long</span> covered = <span class="nu">0</span>, curL = <span class="nu">0</span>, curR = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="kw">auto</span>&amp; seg : segs) {       <span class="cm">// C++14: .first/.second thay auto[l,r]</span>
+        <span class="ty">long long</span> l = seg.first, r = seg.second;
+        <span class="kw">if</span> (l &gt; curR) {            <span class="cm">// đoạn mới rời -> chốt đoạn cũ</span>
+            covered += curR - curL;
+            curL = l; curR = r;
+        } <span class="kw">else</span> {
+            curR = max(curR, r);   <span class="cm">// chồng lấn -> mở rộng</span>
+        }
+    }
+    covered += curR - curL;
+    <span class="kw">return</span> W - covered;          <span class="cm">// phần chưa sơn</span>
+}
+
+<span class="cm">// ====== Chọn TỐI ĐA đoạn không giao nhau (Rô bốt - Lâm Đồng) ======</span>
+<span class="ty">int</span> <span class="fn">maxNonOverlap</span>(vector&lt;pair&lt;<span class="ty">int</span>,<span class="ty">int</span>&gt;&gt; segs) {
+    <span class="cm">// sort theo điểm KẾT THÚC tăng dần</span>
+    sort(segs.<span class="fn">begin</span>(), segs.<span class="fn">end</span>(), [](<span class="kw">auto</span>&amp; a, <span class="kw">auto</span>&amp; b){
+        <span class="kw">return</span> a.second &lt; b.second;
+    });
+    <span class="ty">int</span> count = <span class="nu">0</span>, lastEnd = INT_MIN;
+    <span class="kw">for</span> (<span class="kw">auto</span>&amp; seg : segs) {       <span class="cm">// C++14: .first/.second thay auto[l,r]</span>
+        <span class="ty">int</span> l = seg.first, r = seg.second;
+        <span class="kw">if</span> (l &gt;= lastEnd) {        <span class="cm">// không giao với đoạn đã chọn</span>
+            count++; lastEnd = r;
+        }
+    }
+    <span class="kw">return</span> count;
+}</pre>
+
+<!-- 3.2 -->
+<h3 class="topic" id="t11">3.2 Hai con trỏ + Tiền xử lý Prefix Max/Min</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p>Ghép cặp tham lam sau khi sort + dùng hai con trỏ ngược chiều, kết hợp mảng <b>Prefix Max</b> để tra cứu nhanh phần tử tối ưu của một nhóm.</p>
+<p><b>Bài "Lựa chọn cấu hình":</b> tổng 4 bộ phận = chia 2 nhóm 2 bộ phận, tính mọi tổng cặp của mỗi nhóm, sort, rồi hai con trỏ ngược chiều để tìm tổng tối ưu (meet in the middle).</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Căn hộ (Kiên Giang): ghép nhu cầu &amp; diện tích, sort + 2 con trỏ</span>
+<span class="prob">Lựa chọn cấu hình (Đà Nẵng): chia 2 nhóm + 2 con trỏ ngược + Prefix Max</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Ghép khách hàng với căn hộ (Kiên Giang) ======</span>
+<span class="cm">// Mỗi khách cần diện tích &gt;= need[i]; mỗi căn hộ có diện tích area[j].</span>
+<span class="cm">// Ghép sao cho nhiều khách được phục vụ nhất (tham lam + 2 con trỏ).</span>
+<span class="ty">int</span> <span class="fn">assignApartments</span>(vector&lt;<span class="ty">int</span>&gt; need, vector&lt;<span class="ty">int</span>&gt; area) {
+    sort(need.<span class="fn">begin</span>(), need.<span class="fn">end</span>());
+    sort(area.<span class="fn">begin</span>(), area.<span class="fn">end</span>());
+    <span class="ty">int</span> i = <span class="nu">0</span>, served = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="ty">int</span> j = <span class="nu">0</span>; j &lt; (<span class="ty">int</span>)area.<span class="fn">size</span>() &amp;&amp; i &lt; (<span class="ty">int</span>)need.<span class="fn">size</span>(); j++)
+        <span class="kw">if</span> (area[j] &gt;= need[i]) { served++; i++; } <span class="cm">// căn này phục vụ được khách i</span>
+    <span class="kw">return</span> served;
+}
+
+<span class="cm">// ====== Tổng 4 bộ phận tối ưu — meet in the middle (Đà Nẵng) ======</span>
+<span class="cm">// Chia 4 bộ phận thành 2 nhóm (A,B) và (C,D). Tạo mọi tổng cặp nhóm 1,</span>
+<span class="cm">// sort. Với mỗi tổng cặp nhóm 2, dùng 2 con trỏ / binary search tìm tối ưu.</span></pre>
+</section>
+
+<!-- ============================================================= -->
+<!-- NHÓM 4: TOÁN VẬN DỤNG CAO -->
+<!-- ============================================================= -->
+<section class="group" id="g4">
+<h2 class="group-title">4. Toán &amp; Lý thuyết số vận dụng cao</h2>
+<div class="note">Đôi khi Câu 4 không phải CTDL mà là bài Toán cực khó, cần biến đổi công thức để tính O(1) hoặc O(log N).</div>
+
+<!-- 4.1 -->
+<h3 class="topic" id="t12">4.1 Toán Modulo &amp; Nghịch đảo modulo</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p>Khi tính toán dưới mod p = 10⁹+7, <b>không thể chia trực tiếp</b>. Phải nhân với <b>nghịch đảo modulo</b>: a/b mod p = a · b⁻¹ mod p.</p>
+<p>Với p nguyên tố, theo Fermat nhỏ: b⁻¹ = b<sup>p−2</sup> mod p (tính bằng lũy thừa nhanh).</p>
+<div class="formula">Nghịch đảo của 2 mod (10⁹+7) = 500000004</div>
+<p>Bài "Câu 4" (Khánh Hòa): tính tổng cấp số cộng có chia 2 → nhân với 500000004 thay vì chia.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Câu 4 (Khánh Hòa): tổng CSC mod 10⁹+7, chia 2 bằng nghịch đảo modulo</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="kw">const</span> <span class="ty">long long</span> MOD = <span class="nu">1000000007</span>;
+
+<span class="ty">long long</span> <span class="fn">power</span>(<span class="ty">long long</span> a, <span class="ty">long long</span> b, <span class="ty">long long</span> m) {
+    <span class="ty">long long</span> r = <span class="nu">1</span>; a %= m;
+    <span class="kw">while</span> (b) { <span class="kw">if</span> (b &amp; <span class="nu">1</span>) r = r * a % m; a = a * a % m; b &gt;&gt;= <span class="nu">1</span>; }
+    <span class="kw">return</span> r;
+}
+
+<span class="cm">// Nghịch đảo modulo của b (p nguyên tố): b^(p-2) mod p</span>
+<span class="ty">long long</span> <span class="fn">inverse</span>(<span class="ty">long long</span> b) { <span class="kw">return</span> <span class="fn">power</span>(b, MOD - <span class="nu">2</span>, MOD); }
+
+<span class="cm">// ====== Tổng CSC mod p: S = n*(a1+an)/2 (Khánh Hòa) ======</span>
+<span class="cm">// Phép "/2" thay bằng "* inverse(2)" = "* 500000004".</span>
+<span class="ty">long long</span> <span class="fn">apSum</span>(<span class="ty">long long</span> n, <span class="ty">long long</span> a1, <span class="ty">long long</span> an) {
+    <span class="ty">long long</span> s = n % MOD * ((a1 + an) % MOD) % MOD;
+    <span class="kw">return</span> s * <span class="fn">inverse</span>(<span class="nu">2</span>) % MOD;   <span class="cm">// = s * 500000004 % MOD</span>
+}</pre>
+<div class="warn"><b>Đừng bao giờ dùng <code>/</code> trong modulo!</b> <code>(a/b) % p ≠ (a%p / b%p)</code>. Luôn nhân với nghịch đảo. Đây là lỗi toán modulo phổ biến nhất.</div>
+
+<!-- 4.2 -->
+<h3 class="topic" id="t13">4.2 Định lý Wilson &amp; Tính chất số nguyên tố</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Định lý Wilson:</b> p là số nguyên tố ⟺ (p−1)! ≡ −1 (mod p).</p>
+<p>Hệ quả dùng trong bài "Số đẹp": xét N! có chia hết cho M = N(N+1)/2 không. Phân tích M, và dùng tính chất: nếu N+1 là số nguyên tố > 2 thì N! <b>không</b> chứa thừa số N+1 (vì mọi thừa số trong N! đều ≤ N) → N! không chia hết cho N+1.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Số đẹp (Quảng Nam): N! chia hết N(N+1)/2? — Wilson + tính chất SNT</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Số đẹp: N! có chia hết cho N(N+1)/2 không? (Quảng Nam) ======</span>
+<span class="cm">// M = N(N+1)/2. Vì N! chứa mọi số 1..N, mấu chốt nằm ở thừa số (N+1).</span>
+<span class="cm">// - Nếu N+1 KHÔNG nguyên tố (hoặc &lt;= 2) -> các thừa số của (N+1)/2 đều &lt;= N</span>
+<span class="cm">//   nên N! chia hết M (trừ vài trường hợp biên nhỏ).</span>
+<span class="cm">// - Nếu N+1 là SNT lẻ &gt; 2 -> N! không có thừa số N+1 -> KHÔNG chia hết.</span>
+<span class="kw">bool</span> <span class="fn">isPrime</span>(<span class="ty">long long</span> n) {
+    <span class="kw">if</span> (n &lt; <span class="nu">2</span>) <span class="kw">return</span> <span class="kw">false</span>;
+    <span class="kw">for</span> (<span class="ty">long long</span> i = <span class="nu">2</span>; i * i &lt;= n; i++)
+        <span class="kw">if</span> (n % i == <span class="nu">0</span>) <span class="kw">return</span> <span class="kw">false</span>;
+    <span class="kw">return</span> <span class="kw">true</span>;
+}
+
+<span class="kw">bool</span> <span class="fn">isBeautiful</span>(<span class="ty">long long</span> N) {
+    <span class="cm">// XỬ LÝ BIÊN trước: N = 0, 1, 2 tính trực tiếp cho an toàn.</span>
+    <span class="cm">//   N=1: M = 1*2/2 = 1, 1! = 1 chia hết -> true</span>
+    <span class="cm">//   N=2: M = 2*3/2 = 3, 2! = 2 KHÔNG chia hết -> false (đúng vì N+1=3 là SNT&gt;2)</span>
+    <span class="kw">if</span> (N &lt;= <span class="nu">1</span>) <span class="kw">return</span> <span class="kw">true</span>;
+    <span class="cm">// N+1 nguyên tố lẻ &gt; 2 => N! không chia hết cho N(N+1)/2</span>
+    <span class="kw">if</span> (<span class="fn">isPrime</span>(N + <span class="nu">1</span>)) <span class="kw">return</span> <span class="kw">false</span>; <span class="cm">// N&gt;=2 nên N+1&gt;=3, mọi SNT ở đây đều &gt;2</span>
+    <span class="kw">return</span> <span class="kw">true</span>;
+}</pre>
+<div class="tip"><b>Cách suy luận:</b> N! = 1·2·…·N nên chứa sẵn mọi thừa số ≤ N. Vấn đề duy nhất là thừa số N+1. N+1 chỉ "thoát" khỏi N! khi bản thân nó là số nguyên tố (không tách thành tích các số nhỏ hơn). Đó là chìa khóa của bài.</div>
+
+<!-- 4.3 -->
+<h3 class="topic" id="t14">4.3 Bất đẳng thức Cauchy (AM–GM)</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>AM–GM:</b> với i·j = k cố định, tổng i + j <b>nhỏ nhất khi i và j gần nhau nhất</b> (i ≈ j ≈ √k). Suy ra chỉ cần duyệt i từ 1 đến √k để tìm cặp ước (i, k/i) gần nhau nhất.</p>
+<div class="formula">i + j ≥ 2√(i·j) = 2√k, dấu "=" khi i = j</div>
+<p>Bài "Robot tìm đường": tìm i·j = k sao cho i + j − 2 nhỏ nhất → duyệt i tới √k, lấy ước i lớn nhất ≤ √k. Độ phức tạp <span class="complexity">O(√k)</span>.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Robot tìm đường (Quảng Bình): i·j=k, min(i+j−2), duyệt tới √k</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Tìm i*j = k sao cho i+j-2 nhỏ nhất (Robot - Quảng Bình) ======</span>
+<span class="cm">// Theo AM-GM: i,j càng gần nhau, tổng càng nhỏ. Duyệt i tới sqrt(k),</span>
+<span class="cm">// lấy ước i LỚN NHẤT &lt;= sqrt(k) -> j = k/i gần i nhất.</span>
+<span class="ty">long long</span> <span class="fn">minSumMinus2</span>(<span class="ty">long long</span> k) {
+    <span class="ty">long long</span> bestI = <span class="nu">1</span>;
+    <span class="kw">for</span> (<span class="ty">long long</span> i = <span class="nu">1</span>; i * i &lt;= k; i++)
+        <span class="kw">if</span> (k % i == <span class="nu">0</span>) bestI = i;  <span class="cm">// ước lớn nhất &lt;= sqrt(k)</span>
+    <span class="ty">long long</span> j = k / bestI;
+    <span class="kw">return</span> bestI + j - <span class="nu">2</span>;
+}</pre>
+
+<!-- 4.4 -->
+<h3 class="topic" id="t15">4.4 Chia đôi tìm kiếm (Meet in the Middle)</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Ý tưởng:</b> bài toán duyệt mọi tổ hợp của N phần tử là O(2<sup>N</sup>) — với N = 40 là bất khả thi (10<sup>12</sup>). <b>Chia đôi</b> mảng thành 2 nửa, mỗi nửa ~N/2 phần tử: liệt kê mọi tổng con của từng nửa (2<sup>N/2</sup> ≈ 10<sup>6</sup>), sort một nửa, rồi với mỗi tổng của nửa kia dùng <b>binary search / hai con trỏ</b> để ghép.</p>
+<div class="formula">O(2<sup>N</sup>) → O(2<sup>N/2</sup> · N) — từ bất khả thi xuống khả thi với N ≤ 40</div>
+<p><b>Dấu hiệu nhận biết:</b> "chọn tập con sao cho tổng gần / bằng / không vượt T" với N nhỏ (≤ 40) nhưng giá trị lớn (không làm được knapsack theo tổng).</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Lựa chọn cấu hình (Đà Nẵng): tổng 4 bộ phận — chia 2 nhóm + ghép</span>
+<span class="prob">Tổng quát: tập con có tổng ≤ T lớn nhất, N ≤ 40</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Tổng tập con LỚN NHẤT không vượt T, N &lt;= 40 (Meet in the Middle) ======</span>
+<span class="cm">// Chia mảng thành 2 nửa, liệt kê mọi tổng con mỗi nửa rồi ghép.</span>
+vector&lt;<span class="ty">long long</span>&gt; <span class="fn">allSubsetSums</span>(vector&lt;<span class="ty">long long</span>&gt;&amp; v) {
+    <span class="ty">int</span> m = v.<span class="fn">size</span>();
+    vector&lt;<span class="ty">long long</span>&gt; sums;
+    <span class="kw">for</span> (<span class="ty">int</span> mask = <span class="nu">0</span>; mask &lt; (<span class="nu">1</span> &lt;&lt; m); mask++) {
+        <span class="ty">long long</span> s = <span class="nu">0</span>;
+        <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; m; i++)
+            <span class="kw">if</span> (mask &amp; (<span class="nu">1</span> &lt;&lt; i)) s += v[i];
+        sums.<span class="fn">push_back</span>(s);
+    }
+    <span class="kw">return</span> sums;
+}
+
+<span class="ty">long long</span> <span class="fn">maxSubsetSum</span>(vector&lt;<span class="ty">long long</span>&gt;&amp; a, <span class="ty">long long</span> T) {
+    <span class="ty">int</span> n = a.<span class="fn">size</span>(), half = n / <span class="nu">2</span>;
+    vector&lt;<span class="ty">long long</span>&gt; A(a.<span class="fn">begin</span>(), a.<span class="fn">begin</span>() + half);
+    vector&lt;<span class="ty">long long</span>&gt; B(a.<span class="fn">begin</span>() + half, a.<span class="fn">end</span>());
+    vector&lt;<span class="ty">long long</span>&gt; sa = <span class="fn">allSubsetSums</span>(A), sb = <span class="fn">allSubsetSums</span>(B);
+    sort(sb.<span class="fn">begin</span>(), sb.<span class="fn">end</span>());
+    <span class="ty">long long</span> best = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="ty">long long</span> x : sa) {
+        <span class="kw">if</span> (x &gt; T) <span class="kw">continue</span>;
+        <span class="cm">// tìm tổng nửa B lớn nhất sao cho x + y &lt;= T</span>
+        <span class="kw">auto</span> it = upper_bound(sb.<span class="fn">begin</span>(), sb.<span class="fn">end</span>(), T - x);
+        <span class="kw">if</span> (it != sb.<span class="fn">begin</span>()) {
+            --it;
+            best = max(best, x + *it);
+        }
+    }
+    <span class="kw">return</span> best;
+}</pre>
+<div class="tip"><b>Phân biệt với Knapsack:</b> Knapsack DP chạy O(N·T) — tốt khi T nhỏ. Meet in the Middle chạy O(2<sup>N/2</sup>) — tốt khi N nhỏ (≤40) nhưng giá trị/T cực lớn. Nhìn ràng buộc để chọn đúng.</div>
+</section>
+
+<!-- ============================================================= -->
+<!-- LỜI KHUYÊN -->
+<!-- ============================================================= -->
+<section class="group" id="advice">
+<h2 class="group-title">💡 Lời khuyên tổng ôn Câu 4</h2>
+
+<div class="card">
+<h4>1️⃣ Dấu hiệu nhận biết Hàng đợi / Ngăn xếp</h4>
+<p>Nếu thấy <i>"dãy con độ dài từ L đến R có tổng cực đại"</i> → <b>tuyệt đối không code trâu</b>. Định hướng ngay sang <b>mảng cộng dồn + Deque</b> để giữ min/max trong cửa sổ.</p>
+<div class="tip">Quy tắc: "min/max trên cửa sổ trượt" = Deque. "phần tử lớn/nhỏ gần nhất" = Stack đơn điệu. "lấy ra phần tử tốt nhất liên tục" = Priority Queue.</div>
+</div>
+
+<div class="card">
+<h4>2️⃣ Kỹ thuật "Quy đổi +1 / −1"</h4>
+<p>Rất nhiều bài Câu 4 về "mảng con có phần tử chiếm đa số" hoặc "trung vị". Gán phần tử thỏa = <b>+1</b>, vi phạm = <b>−1</b>, dùng prefix sum → quy về "tìm đoạn con có tổng dương". (VD: Xâu con — Hải Phòng, Tần số — Thanh Hóa).</p>
+</div>
+
+<div class="card">
+<h4>3️⃣ Tham lam có hoàn tác (Greedy with Undo) — dạng "trend"</h4>
+<p>Khi bài bắt <b>chọn K phần tử không kề nhau</b>, nhớ ngay đến Priority Queue lưu phần tử gộp <code>A[L] + A[R] − A[u]</code> + Doubly Linked List. Cấu trúc này cứu nhiều bài tưởng phải DP O(N²).</p>
+</div>
+
+<div class="card">
+<h4>📋 Bảng tra nhanh: Dấu hiệu đề → Kỹ thuật Câu 4</h4>
+<table>
+<tr><th>Dấu hiệu trong đề</th><th>Kỹ thuật</th></tr>
+<tr><td>"chọn vật phẩm, giới hạn trọng lượng/tổng"</td><td>Knapsack DP</td></tr>
+<tr><td>"đếm số trong [A,B] thỏa tính chất chữ số", A,B≥10⁹</td><td>Digit DP</td></tr>
+<tr><td>"biến đổi xâu / palindrome"</td><td>String DP 2 chiều</td></tr>
+<tr><td>"đường đi tối ưu trên lưới"</td><td>DP 2D</td></tr>
+<tr><td>"min/max đoạn độ dài [L,R] trượt"</td><td>Deque (Sliding Window Min/Max)</td></tr>
+<tr><td>"chọn K phần tử không kề nhau, tổng max"</td><td>Greedy with Undo (Heap + DLL)</td></tr>
+<tr><td>"đếm cặp nghịch thế / số nhỏ hơn bên phải"</td><td>Fenwick Tree</td></tr>
+<tr><td>"phần tử lớn/nhỏ gần nhất thỏa điều kiện"</td><td>Stack đơn điệu</td></tr>
+<tr><td>"cộng đoạn nhiều lần"</td><td>Difference Array</td></tr>
+<tr><td>"hợp nhất đoạn / phần phủ"</td><td>Sort theo điểm đầu + merge</td></tr>
+<tr><td>"chọn nhiều đoạn không giao nhau nhất"</td><td>Sort theo điểm cuối + greedy</td></tr>
+<tr><td>"tính tổng/tổ hợp mod p, có phép chia"</td><td>Nghịch đảo modulo (Fermat)</td></tr>
+<tr><td>"i·j = k, min/max của i+j"</td><td>AM–GM, duyệt tới √k</td></tr>
+<tr><td>"chọn tập con tổng ≈ T", N ≤ 40, giá trị lớn</td><td>Meet in the Middle</td></tr>
+</table>
+</div>
+
+<div class="tip"><b>3 nguyên tắc sống còn cho Câu 4:</b> ① Viết rõ trạng thái &amp; truy hồi DP ra giấy trước khi code — ② Thuộc bộ ba CTDL: Deque / Heap+DLL / Fenwick — ③ Luôn <code>long long</code>, và trong modulo tuyệt đối không dùng phép chia trực tiếp.</div>
+</section>
+
+</div>
+</body>
+</html>

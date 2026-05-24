@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn thi Chuyên Tin - Câu 1: Toán học, Mô phỏng, Mảng & Xâu</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #1a212b;
+    --panel2: #232c38;
+    --accent: #4fc3f7;
+    --accent2: #ffb74d;
+    --green: #81c784;
+    --red: #e57373;
+    --text: #e6edf3;
+    --muted: #9aa7b4;
+    --border: #2d3947;
+    --code-bg: #0d1117;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 80px; }
+  header.page {
+    text-align: center;
+    padding: 36px 20px;
+    background: linear-gradient(135deg, #1a212b 0%, #232c38 100%);
+    border-radius: 16px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+  }
+  header.page h1 { margin: 0 0 8px; font-size: 30px; color: var(--accent); }
+  header.page p { margin: 4px 0; color: var(--muted); }
+  /* Table of contents */
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 24px;
+    margin-bottom: 32px;
+  }
+  nav.toc h2 { margin: 0 0 12px; font-size: 18px; color: var(--accent2); }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+  nav.toc ul { margin: 4px 0; }
+  /* Sections */
+  section.group {
+    margin-bottom: 40px;
+  }
+  h2.group-title {
+    font-size: 24px;
+    color: var(--accent);
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 8px;
+    margin-top: 48px;
+  }
+  h3.topic {
+    font-size: 20px;
+    color: var(--accent2);
+    margin-top: 32px;
+    padding: 10px 14px;
+    background: var(--panel);
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+  }
+  h4 { color: var(--green); margin: 20px 0 8px; font-size: 17px; }
+  p { margin: 10px 0; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 16px 0;
+  }
+  .formula {
+    background: var(--panel2);
+    border: 1px dashed var(--accent);
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin: 14px 0;
+    font-size: 18px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .note, .warn, .tip {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-left: 4px solid;
+  }
+  .note { background: #1c2733; border-color: var(--accent); }
+  .warn { background: #2b1f1f; border-color: var(--red); }
+  .tip  { background: #1f2b22; border-color: var(--green); }
+  .note b, .warn b, .tip b { color: var(--accent); }
+  .warn b { color: var(--red); }
+  .tip b { color: var(--green); }
+  /* Code blocks */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 12px 0;
+  }
+  code { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+  p code, li code, td code {
+    background: var(--panel2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--accent2);
+  }
+  /* syntax-ish coloring via spans (manual) */
+  .kw { color: #ff7b72; }
+  .ty { color: #79c0ff; }
+  .fn { color: #d2a8ff; }
+  .st { color: #a5d6ff; }
+  .cm { color: #8b949e; font-style: italic; }
+  .nu { color: #79c0ff; }
+  /* Table */
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+  th { background: var(--panel2); color: var(--accent2); }
+  tr:nth-child(even) td { background: #1d2530; }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--panel2);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .complexity { color: var(--green); font-weight: bold; }
+  .bad { color: var(--red); font-weight: bold; }
+  .prob {
+    display: inline-block;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 8px;
+    margin: 2px 4px 2px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  .toc-tag { color: var(--muted); font-size: 13px; }
+
+  /* ============================================================
+     CHẾ ĐỘ IN / XUẤT PDF
+     Chuyển toàn bộ sang nền trắng - chữ đen để in không lỗi,
+     không tốn mực, và chống vỡ trang giữa code / bảng.
+     ============================================================ */
+  @media print {
+    /* Buộc trình duyệt in cả màu nền/viền của các hộp code, bảng... */
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    @page { margin: 14mm; }
+
+    body {
+      background: #ffffff !important;
+      color: #111 !important;
+      font-size: 12pt;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 100%; padding: 0; }
+
+    /* Header: bỏ gradient tối, dùng nền trắng viền nhạt */
+    header.page {
+      background: #ffffff !important;
+      border: 1px solid #999 !important;
+      padding: 16px;
+    }
+    header.page h1 { color: #0b5fa5 !important; font-size: 22pt; }
+    header.page p, .toc-tag { color: #444 !important; }
+
+    /* Mục lục, thẻ, ghi chú: nền trắng/xám rất nhạt */
+    nav.toc, .card { background: #fff !important; border: 1px solid #bbb !important; }
+    nav.toc a, nav.toc a:visited { color: #111 !important; }
+
+    h2.group-title { color: #0b5fa5 !important; border-bottom-color: #0b5fa5 !important; }
+    h3.topic {
+      color: #b5560a !important;
+      background: #f3f3f3 !important;
+      border-left-color: #b5560a !important;
+    }
+    h4 { color: #1c7a32 !important; }
+    p, li, td, th { color: #111 !important; }
+
+    /* Công thức: viền xám, nền nhạt */
+    .formula { background: #f3f6fa !important; border: 1px solid #888 !important; color: #111 !important; }
+
+    /* Hộp ghi chú: nền nhạt + viền màu giữ để phân biệt */
+    .note { background: #eef4fb !important; border-left-color: #0b5fa5 !important; }
+    .warn { background: #fbeeee !important; border-left-color: #c0392b !important; }
+    .tip  { background: #eef8f0 !important; border-left-color: #1c7a32 !important; }
+    .note b { color: #0b5fa5 !important; }
+    .warn b { color: #c0392b !important; }
+    .tip b  { color: #1c7a32 !important; }
+
+    /* CODE: nền trắng, viền xám, chữ đen — đổi màu syntax sang tông đậm in rõ */
+    pre {
+      background: #f7f7f7 !important;
+      border: 1px solid #aaa !important;
+      font-size: 9.5pt;
+      line-height: 1.45;
+    }
+    pre, code { color: #111 !important; }
+    .kw { color: #b5180e !important; }   /* từ khóa */
+    .ty { color: #0b5fa5 !important; }   /* kiểu dữ liệu */
+    .fn { color: #6a1b9a !important; }   /* tên hàm */
+    .st { color: #1c6b1c !important; }   /* chuỗi */
+    .nu { color: #0b5fa5 !important; }   /* số */
+    .cm { color: #6a6a6a !important; }   /* chú thích */
+    p code, li code, td code { background: #eee !important; color: #b5560a !important; border: 1px solid #ddd; }
+
+    /* Bảng: viền đậm để in rõ */
+    table { font-size: 10pt; }
+    th { background: #e8e8e8 !important; color: #111 !important; }
+    th, td { border: 1px solid #888 !important; }
+    tr:nth-child(even) td { background: #f3f3f3 !important; }
+
+    .complexity { color: #1c7a32 !important; }
+    .bad { color: #c0392b !important; }
+    .badge, .prob { background: #f0f0f0 !important; border: 1px solid #aaa !important; color: #333 !important; }
+    hr { border-top-color: #aaa !important; }
+
+    /* ---- Chống vỡ trang xấu ---- */
+    pre, table, .formula { page-break-inside: avoid; }   /* không cắt giữa code/bảng */
+    .card, .note, .warn, .tip { page-break-inside: avoid; }
+    h2.group-title, h3.topic, h4 { page-break-after: avoid; } /* tiêu đề không nằm cuối trang một mình */
+    h3.topic { page-break-before: auto; }
+    section.group { page-break-before: auto; }
+    a { color: inherit !important; text-decoration: none !important; } /* link in ra như chữ thường */
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="page">
+  <h1>📘 Ôn thi chuyên Tin — Tuyển tập Câu 1</h1>
+  <p>Lý thuyết chi tiết + Code mẫu C++ + Phân tích độ phức tạp</p>
+  <p class="toc-tag">Toán học &amp; Số học • Mô phỏng &amp; Rẽ nhánh • Mảng &amp; Tham lam • Xử lý Xâu</p>
+</header>
+
+<!-- ============ TABLE OF CONTENTS ============ -->
+<nav class="toc">
+  <h2>🗂️ Mục lục</h2>
+  <ol>
+    <li><a href="#g1"><b>Toán học cơ bản &amp; Số học</b></a>
+      <ul>
+        <li><a href="#t1">1.1 Tổng cấp số cộng &amp; biểu thức</a></li>
+        <li><a href="#t2">1.2 Chia lấy nguyên, lấy dư &amp; làm tròn lên (Ceiling)</a></li>
+        <li><a href="#t3">1.3 GCD / LCM &amp; Số chính phương</a></li>
+        <li><a href="#t4">1.4 Nguyên lý Bù trừ &amp; Tính chu kỳ</a></li>
+        <li><a href="#t5">1.5 Lũy thừa nhanh &amp; Số nguyên tố</a></li>
+      </ul>
+    </li>
+    <li><a href="#g2"><b>Mô phỏng, Rẽ nhánh &amp; CTDL cơ bản</b></a>
+      <ul>
+        <li><a href="#t6">2.1 Bảng giá lũy tiến (if-else)</a></li>
+        <li><a href="#t7">2.2 Xử lý logic &amp; bất đẳng thức</a></li>
+        <li><a href="#t8">2.3 Stack / Vector (Ngăn xếp)</a></li>
+      </ul>
+    </li>
+    <li><a href="#g3"><b>Mảng 1 chiều, Tìm kiếm &amp; Tham lam</b></a>
+      <ul>
+        <li><a href="#t9">3.1 Đếm phân phối &amp; Two Pointers (Two Sum)</a></li>
+        <li><a href="#t10">3.2 Tham lam cơ bản (Greedy)</a></li>
+        <li><a href="#t11">3.3 Hình học tọa độ</a></li>
+      </ul>
+    </li>
+    <li><a href="#g4"><b>Xử lý Xâu ký tự</b></a>
+      <ul>
+        <li><a href="#t12">4.1 Tách, đếm &amp; xử lý ký tự</a></li>
+      </ul>
+    </li>
+    <li><a href="#advice"><b>💡 Lời khuyên tổng ôn</b></a></li>
+  </ol>
+</nav>
+
+<!-- Mẫu khung chương trình chung -->
+<div class="card">
+  <h4>🧱 Khung chương trình chuẩn dùng cho mọi bài</h4>
+  <p>Học sinh luôn bắt đầu với khung này để code nhanh và an toàn:</p>
+<pre><span class="cm">// Khung chuẩn cho Câu 1 thi HSG</span>
+<span class="kw">#include</span> <span class="st">&lt;bits/stdc++.h&gt;</span>   <span class="cm">// gộp toàn bộ thư viện chuẩn</span>
+<span class="kw">using namespace</span> std;
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    ios_base::<span class="fn">sync_with_stdio</span>(<span class="kw">false</span>); <span class="cm">// tăng tốc nhập/xuất</span>
+    cin.<span class="fn">tie</span>(<span class="kw">nullptr</span>);
+
+    <span class="ty">long long</span> n;            <span class="cm">// LUÔN ưu tiên long long khi có nhân/tổng lớn</span>
+    cin &gt;&gt; n;
+    cout &lt;&lt; n &lt;&lt; <span class="st">"\n"</span>;
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</pre>
+  <div class="warn"><b>⚠️ Quy tắc số 1:</b> Nếu đề có phép nhân hai số, hoặc tổng có thể vượt ~2 tỷ (2·10<sup>9</sup>), <b>bắt buộc</b> dùng <code>long long</code>. <code>int</code> chỉ chứa tối đa ~2,1 tỷ — tràn số là mất điểm oan.</div>
+  <div class="warn"><b>🛑 Themis chấm chuẩn C++14 — tránh Compilation Error (0 điểm):</b> Trình chấm dùng C++14, KHÔNG hiểu cú pháp C++17/C++20. Học sinh TUYỆT ĐỐI không dùng:
+    <table style="margin-top:8px">
+    <tr><th>Cấm (C++17/20)</th><th>Thay bằng (C++14)</th></tr>
+    <tr><td><code>auto [x, y] = p;</code> (structured binding)</td><td><code>auto x = p.first; auto y = p.second;</code></td></tr>
+    <tr><td><code>for (auto&amp; [a,b] : v)</code></td><td><code>for (auto&amp; e : v) { ...e.first...e.second... }</code></td></tr>
+    <tr><td><code>void f(auto x)</code> (auto làm tham số)</td><td>dùng <code>template</code> hoặc <code>std::function</code></td></tr>
+    <tr><td><code>std::gcd / std::lcm</code></td><td><code>__gcd(a,b)</code> hoặc tự cài</td></tr>
+    </table>
+    <span style="color:var(--green)">✅ Vẫn dùng được trong C++14:</span> <code>auto</code> suy luận kiểu (<code>auto it = v.begin();</code>), range-for (<code>for (auto&amp; x : v)</code>), generic lambda (<code>[](auto&amp; a){...}</code>), và <code>__int128</code> (GNU extension).
+    <br><b>Cấu hình IDE:</b> Dev-C++ → <i>Tools ▸ Compiler Options ▸ Settings ▸ Code Generation ▸ Language standard (-std)</i> chọn <b>ISO C++14</b>. Code::Blocks → <i>Settings ▸ Compiler</i>, tích <b>-std=c++14</b> và bỏ tích các ô C++17/20.
+  </div>
+</div>
+
+<!-- ============================================================= -->
+<!-- NHÓM 1 -->
+<!-- ============================================================= -->
+<section class="group" id="g1">
+<h2 class="group-title">1. Toán học cơ bản &amp; Số học</h2>
+<div class="note"><b>Tư duy cốt lõi của cả nhóm:</b> Cách làm "trâu" (vòng lặp O(N)) thường chỉ ăn ~50% điểm vì test lớn (N ≤ 10<sup>9</sup>, 10<sup>18</sup>) sẽ gây <span class="bad">TLE</span>. Muốn full điểm phải tìm <b>công thức O(1)</b> hoặc thuật toán <b>O(log N)</b>, <b>O(√N)</b>.</div>
+
+<!-- 1.1 -->
+<h3 class="topic" id="t1">1.1 Tổng cấp số cộng &amp; Biểu thức</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Cấp số cộng</b> là dãy số mà hai số liên tiếp hơn kém nhau một hằng số <i>d</i> (công sai). Ví dụ: 1, 3, 5, 7… (d = 2).</p>
+
+<p><b>1) Tổng dãy cách đều</b> — có <i>k</i> số hạng, số đầu <i>a</i>, số cuối <i>l</i>:</p>
+<div class="formula">S = (số đầu + số cuối) × số số hạng / 2 = (a + l) · k / 2</div>
+
+<p><b>2) Tổng <i>n</i> số tự nhiên đầu tiên</b> (1 + 2 + … + n):</p>
+<div class="formula">S = n(n + 1) / 2</div>
+
+<p><b>3) Tổng bình phương</b> (1² + 2² + … + n²):</p>
+<div class="formula">S = n(n + 1)(2n + 1) / 6</div>
+
+<p><b>4) Tổng lập phương</b> (1³ + 2³ + … + n³):</p>
+<div class="formula">S = [ n(n + 1) / 2 ]²</div>
+
+<p><b>Số số hạng</b> của dãy cách đều từ <i>a</i> đến <i>l</i> bước <i>d</i>:</p>
+<div class="formula">k = (l − a) / d + 1</div>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Tổng số lẻ 1→n (Lạng Sơn)</span>
+<span class="prob">Tổng chia hết cho 7 (Quảng Bình)</span>
+<span class="prob">Tổng đan dấu / CSC (Tiền Giang)</span>
+<span class="prob">Tổng 1²+2²+…+n² (Điện Biên)</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== VD1: Tổng các số lẻ từ 1 đến n (Lạng Sơn) ======</span>
+<span class="cm">// Các số lẻ: 1, 3, 5, ... -> nếu có k số lẻ thì tổng = k*k.</span>
+<span class="cm">// Số lượng số lẻ <= n là (n+1)/2.</span>
+<span class="ty">long long</span> <span class="fn">sumOdd</span>(<span class="ty">long long</span> n) {
+    <span class="ty">long long</span> k = (n + <span class="nu">1</span>) / <span class="nu">2</span>;   <span class="cm">// số lượng số lẻ trong [1, n]</span>
+    <span class="kw">return</span> k * k;                <span class="cm">// 1+3+5+...+(2k-1) = k^2</span>
+}
+
+<span class="cm">// ====== VD2: Tổng các số chia hết cho 7 trong [1, n] (Quảng Bình) ======</span>
+<span class="cm">// Các số: 7, 14, 21, ... 7*m với m = n/7. Tổng = 7*(1+2+...+m).</span>
+<span class="ty">long long</span> <span class="fn">sumDivBy7</span>(<span class="ty">long long</span> n) {
+    <span class="ty">long long</span> m = n / <span class="nu">7</span>;          <span class="cm">// số lượng bội của 7</span>
+    <span class="kw">return</span> <span class="nu">7</span>LL * m * (m + <span class="nu">1</span>) / <span class="nu">2</span>; <span class="cm">// 7 * m(m+1)/2</span>
+}
+
+<span class="cm">// ====== VD3: Tổng 1^2 + 2^2 + ... + n^2 (Điện Biên) ======</span>
+<span class="ty">long long</span> <span class="fn">sumSquare</span>(<span class="ty">long long</span> n) {
+    <span class="kw">return</span> n * (n + <span class="nu">1</span>) * (<span class="nu">2</span> * n + <span class="nu">1</span>) / <span class="nu">6</span>;
+}
+
+<span class="cm">// ====== VD4: Tổng đan dấu 1 - 2 + 3 - 4 + ... +-n (Tiền Giang) ======</span>
+<span class="cm">// Nếu n chẵn: kết quả = -n/2 ; nếu n lẻ: kết quả = (n+1)/2</span>
+<span class="ty">long long</span> <span class="fn">altSum</span>(<span class="ty">long long</span> n) {
+    <span class="kw">if</span> (n % <span class="nu">2</span> == <span class="nu">0</span>) <span class="kw">return</span> -n / <span class="nu">2</span>;
+    <span class="kw">else</span>            <span class="kw">return</span> (n + <span class="nu">1</span>) / <span class="nu">2</span>;
+}</pre>
+
+<div class="note"><b>So sánh độ phức tạp:</b> Cách trâu dùng <code>for (i=1..n)</code> là <span class="bad">O(N)</span> → TLE khi n=10<sup>9</sup>. Công thức trên là <span class="complexity">O(1)</span> → chạy tức thì với mọi n.</div>
+<div class="warn"><b>Lỗi tràn số kinh điển:</b> Trong VD2, viết <code>7 * m * (m+1)</code> nếu <code>m</code> là <code>int</code> sẽ tràn. Phải để <code>m</code> kiểu <code>long long</code>, hoặc thêm <code>7LL</code> để ép cả biểu thức về long long.</div>
+
+<!-- 1.2 -->
+<h3 class="topic" id="t2">1.2 Phép chia lấy nguyên, lấy dư &amp; Làm tròn lên (Ceiling)</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p>Trong C++ với số nguyên: <code>a / b</code> luôn <b>làm tròn xuống</b> (cắt phần thập phân, với số dương), và <code>a % b</code> là phần dư.</p>
+
+<p><b>Công thức làm tròn lên (chia rồi lấy trần)</b> cho hai số nguyên dương — đây là kỹ thuật cực kỳ hay dùng:</p>
+<div class="formula">⌈A / B⌉ = (A + B − 1) / B</div>
+
+<p>Ý nghĩa: "Cần bao nhiêu nhóm kích thước B để chứa hết A phần tử?". Ví dụ A = 10 quả, mỗi hộp B = 3 quả → cần ⌈10/3⌉ = (10+2)/3 = 4 hộp.</p>
+
+<div class="warn"><b>⚠️ Tuyệt đối không dùng:</b> <code>ceil((double)A / B)</code> khi A, B rất lớn (~10<sup>18</sup>). Số thực <code>double</code> chỉ chính xác ~15-16 chữ số → <b>sai số làm tròn</b>. Công thức số nguyên <code>(A+B-1)/B</code> luôn chính xác tuyệt đối.</div>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Số bước bơm nước (Khánh Hòa, Quảng Trị)</span>
+<span class="prob">Đếm hộp màu thu dọn (Tuyên Quang)</span>
+<span class="prob">Số bàn ghế cần mua (Đắk Nông)</span>
+<span class="prob">Dư phép nhân chu kỳ (Hà Nội KHTN)</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// Hàm chia làm tròn lên CHUẨN — dùng đi dùng lại</span>
+<span class="ty">long long</span> <span class="fn">ceilDiv</span>(<span class="ty">long long</span> a, <span class="ty">long long</span> b) {
+    <span class="kw">return</span> (a + b - <span class="nu">1</span>) / b;
+}
+
+<span class="cm">// ====== VD: Bể chứa V lít, mỗi lần bơm được p lít.</span>
+<span class="cm">//           Hỏi tối thiểu bao nhiêu lần bơm để đầy bể? (Khánh Hòa) ======</span>
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">long long</span> V, p;
+    cin &gt;&gt; V &gt;&gt; p;
+    cout &lt;&lt; <span class="fn">ceilDiv</span>(V, p) &lt;&lt; <span class="st">"\n"</span>; <span class="cm">// = (V + p - 1) / p</span>
+    <span class="kw">return</span> <span class="nu">0</span>;
+}
+
+<span class="cm">// ====== VD: Có n học sinh, mỗi bàn ngồi được k em.</span>
+<span class="cm">//           Cần mua ít nhất bao nhiêu bàn? (Đắk Nông) ======</span>
+<span class="cm">// Đáp án = ceilDiv(n, k);</span>
+
+<span class="cm">// ====== VD: Tìm dư của tích theo chu kỳ (Hà Nội KHTN) ======</span>
+<span class="cm">// Nếu phép nhân lặp lại theo chu kỳ T, ta chỉ cần xét (n % T).</span>
+<span class="cm">// Lấy dư từng bước để không tràn số:</span>
+<span class="ty">long long</span> a = ..., MOD = ...;
+<span class="ty">long long</span> res = <span class="nu">1</span>;
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; bperiod; i++)
+    res = (res * a) % MOD;   <span class="cm">// luôn % sau mỗi lần nhân</span></pre>
+
+<div class="tip"><b>Mẹo thi:</b> Khi đề hỏi "cần ít nhất bao nhiêu lần/cái/nhóm để đạt được mục tiêu" — gần như chắc chắn là bài tập <b>làm tròn lên</b>. Đừng mô phỏng vòng lặp trừ dần!</div>
+
+<!-- 1.3 -->
+<h3 class="topic" id="t3">1.3 Ước chung (GCD) / Bội chung (LCM) &amp; Số chính phương</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Thuật toán Euclid</b> tìm ước chung lớn nhất (GCD) — chạy <span class="complexity">O(log N)</span>:</p>
+<div class="formula">gcd(a, b) = gcd(b, a mod b), &nbsp;&nbsp; gcd(a, 0) = a</div>
+<p>C++ có sẵn hàm <code>__gcd(a, b)</code> (trong <code>&lt;algorithm&gt;</code>).</p>
+<div class="warn"><b>⚠️ Themis chấm C++14 — dùng <code>__gcd</code>, KHÔNG dùng <code>std::gcd</code>:</b> Hàm <code>std::gcd</code> / <code>std::lcm</code> (trong <code>&lt;numeric&gt;</code>) chỉ có từ <b>C++17</b> → dùng trên Themis C++14 sẽ <span class="bad">Compilation Error (0 điểm)</span>. Hãy dùng <code>__gcd(a, b)</code> (builtin của GCC, có trong C++14) hoặc tự cài hàm <code>gcd</code>. Lưu ý: <code>__gcd</code> có thể trả về <b>số âm</b> nếu truyền vào số âm — luôn truyền giá trị không âm (dùng <code>abs()</code> nếu cần).</div>
+
+<p><b>Bội chung nhỏ nhất (LCM)</b> tính qua GCD — <b>chia trước nhân sau</b> để tránh tràn số:</p>
+<div class="formula">lcm(a, b) = a / gcd(a, b) × b</div>
+
+<p><b>Số ước của n:</b> chỉ cần duyệt đến √n. Với mỗi <i>i</i> chia hết n, ta có cặp ước <i>(i, n/i)</i>. Độ phức tạp <span class="complexity">O(√N)</span>.</p>
+
+<p><b>Số chính phương</b> (1, 4, 9, 16…) có <b>số lượng ước là số LẺ</b> (vì có một ước √n bị "lặp"). Đây là tính chất hay được dùng để phân loại.</p>
+<p>Số lượng số chính phương trong [1, n] = ⌊√n⌋.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">d lớn nhất chia hết a và b (Hà Tĩnh)</span>
+<span class="prob">Đếm số KHÔNG chính phương (Thanh Hóa)</span>
+<span class="prob">Tổng chữ số + kiểm tra chính phương (Quảng Ngãi)</span>
+<span class="prob">Ước lớn nhất bé hơn N (Quảng Ninh)</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== GCD tự cài (nếu không nhớ __gcd) ======</span>
+<span class="ty">long long</span> <span class="fn">gcd</span>(<span class="ty">long long</span> a, <span class="ty">long long</span> b) {
+    <span class="kw">while</span> (b) { a %= b; swap(a, b); }
+    <span class="kw">return</span> a;
+}
+
+<span class="cm">// ====== LCM an toàn (chia trước, nhân sau) ======</span>
+<span class="ty">long long</span> <span class="fn">lcm</span>(<span class="ty">long long</span> a, <span class="ty">long long</span> b) {
+    <span class="kw">return</span> a / <span class="fn">gcd</span>(a, b) * b;
+}
+
+<span class="cm">// ====== VD: Số nguyên dương lớn nhất chia hết cả a và b? (Hà Tĩnh) ======</span>
+<span class="cm">// "Chia hết cả a và b" -> chính là GCD(a, b).</span>
+<span class="cm">// (Lưu ý đọc kỹ: nếu hỏi "số nhỏ nhất chia hết cho cả a, b" -> là LCM)</span>
+
+<span class="cm">// ====== Kiểm tra số chính phương AN TOÀN (tránh sai số sqrt) ======</span>
+<span class="kw">bool</span> <span class="fn">isSquare</span>(<span class="ty">long long</span> n) {
+    <span class="kw">if</span> (n &lt; <span class="nu">0</span>) <span class="kw">return</span> <span class="kw">false</span>;
+    <span class="ty">long long</span> k = (<span class="ty">long long</span>)<span class="fn">sqrtl</span>(n);
+    <span class="cm">// dịch k về đúng giá trị, phòng sai số dấu phẩy động</span>
+    <span class="kw">while</span> (k * k &gt; n) k--;
+    <span class="kw">while</span> ((k + <span class="nu">1</span>) * (k + <span class="nu">1</span>) &lt;= n) k++;
+    <span class="kw">return</span> k * k == n;
+}
+
+<span class="cm">// ====== Đếm số KHÔNG chính phương trong [1, n] (Thanh Hóa) ======</span>
+<span class="cm">// Tổng có n số, số chính phương có floor(sqrt(n)) số.</span>
+<span class="ty">long long</span> <span class="fn">countNonSquare</span>(<span class="ty">long long</span> n) {
+    <span class="ty">long long</span> s = (<span class="ty">long long</span>)<span class="fn">sqrtl</span>(n);
+    <span class="kw">while</span> (s * s &gt; n) s--;
+    <span class="kw">while</span> ((s + <span class="nu">1</span>) * (s + <span class="nu">1</span>) &lt;= n) s++;
+    <span class="kw">return</span> n - s;  <span class="cm">// n số trừ đi s số chính phương</span>
+}
+
+<span class="cm">// ====== Đếm số ước của n trong O(sqrt(n)) ======</span>
+<span class="ty">long long</span> <span class="fn">countDivisors</span>(<span class="ty">long long</span> n) {
+    <span class="ty">long long</span> cnt = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="ty">long long</span> i = <span class="nu">1</span>; i * i &lt;= n; i++) {
+        <span class="kw">if</span> (n % i == <span class="nu">0</span>) {
+            cnt++;                  <span class="cm">// ước i</span>
+            <span class="kw">if</span> (i != n / i) cnt++;     <span class="cm">// ước n/i (nếu khác i)</span>
+        }
+    }
+    <span class="kw">return</span> cnt; <span class="cm">// nếu n là số chính phương -> cnt lẻ</span>
+}
+
+<span class="cm">// ====== Ước lớn nhất của N mà bé hơn N (Quảng Ninh) ======</span>
+<span class="cm">// = N / (ước nguyên tố nhỏ nhất của N). Tìm thừa số nhỏ nhất p:</span>
+<span class="ty">long long</span> <span class="fn">largestProperDivisor</span>(<span class="ty">long long</span> n) {
+    <span class="kw">for</span> (<span class="ty">long long</span> i = <span class="nu">2</span>; i * i &lt;= n; i++)
+        <span class="kw">if</span> (n % i == <span class="nu">0</span>) <span class="kw">return</span> n / i; <span class="cm">// i nhỏ nhất => n/i lớn nhất</span>
+    <span class="kw">return</span> <span class="nu">1</span>; <span class="cm">// n là số nguyên tố -> ước lớn nhất bé hơn n là 1</span>
+}</pre>
+
+<div class="warn"><b>Cảnh báo sai số <code>sqrt()</code>:</b> Với n lớn (~10<sup>18</sup>), <code>(int)sqrt(n)</code> có thể bị lệch ±1 do dấu phẩy động. Luôn "căn chỉnh" bằng vòng <code>while (k*k > n) k--;</code> rồi <code>while ((k+1)*(k+1) <= n) k++;</code> để chắc chắn đúng.</div>
+<div class="tip"><b>Mẹo nhỏ về kiểu dữ liệu:</b> Khi làm việc với <code>long long</code>, luôn ưu tiên <code>sqrtl()</code> (nhận/trả <code>long double</code>) thay vì <code>sqrt()</code> (chỉ <code>double</code>). <code>double</code> chỉ chính xác ~15–16 chữ số nên với số ~10<sup>18</sup> rất dễ sai số; <code>sqrtl</code> giảm rủi ro đó. Dù vậy, vẫn phải căn chỉnh bằng vòng <code>while</code> ở trên để chắc chắn 100%.</div>
+
+<!-- 1.4 -->
+<h3 class="topic" id="t4">1.4 Nguyên lý Bù trừ (Bao hàm – Loại trừ) &amp; Tính chu kỳ</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Đếm bội số:</b> Số lượng số trong [1, n] chia hết cho k là: ⌊n / k⌋.</p>
+
+<p><b>Nguyên lý Bù trừ</b> để đếm "chia hết cho a <b>HOẶC</b> b":</p>
+<div class="formula">|A ∪ B| = |A| + |B| − |A ∩ B|</div>
+<p>Cụ thể, số phần tử ≤ n chia hết cho a hoặc b:</p>
+<div class="formula">⌊n/a⌋ + ⌊n/b⌋ − ⌊n / lcm(a,b)⌋</div>
+<p>Phải trừ phần đếm trùng (chia hết cho cả hai = chia hết cho lcm), nếu không sẽ đếm dư.</p>
+
+<p><b>Tính chu kỳ:</b> Khi một dãy/quy luật lặp lại sau mỗi T bước, ta tính số chu kỳ đầy đủ <code>n/T</code> rồi xử lý phần dư <code>n%T</code> — biến O(N) thành O(1).</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Đếm số ≤ N chia hết 3 hoặc 5 (Lào Cai)</span>
+<span class="prob">Biểu thức chia hết n hoặc m (Phú Thọ)</span>
+<span class="prob">Đếm "số thú vị" theo chu kỳ (Nghệ An)</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="ty">long long</span> <span class="fn">gcd</span>(<span class="ty">long long</span> a, <span class="ty">long long</span> b){ <span class="kw">return</span> b? <span class="fn">gcd</span>(b, a%b) : a; }
+
+<span class="cm">// ====== Đếm số trong [1, n] chia hết cho 3 HOẶC 5 (Lào Cai) ======</span>
+<span class="ty">long long</span> <span class="fn">count3or5</span>(<span class="ty">long long</span> n) {
+    <span class="ty">long long</span> c3  = n / <span class="nu">3</span>;            <span class="cm">// chia hết 3</span>
+    <span class="ty">long long</span> c5  = n / <span class="nu">5</span>;            <span class="cm">// chia hết 5</span>
+    <span class="ty">long long</span> c15 = n / <span class="nu">15</span>;           <span class="cm">// chia hết cả hai (lcm(3,5)=15)</span>
+    <span class="kw">return</span> c3 + c5 - c15;          <span class="cm">// bù trừ phần trùng</span>
+}
+
+<span class="cm">// ====== Tổng quát cho a hoặc b bất kỳ (Phú Thọ) ======</span>
+<span class="ty">long long</span> <span class="fn">countAorB</span>(<span class="ty">long long</span> n, <span class="ty">long long</span> a, <span class="ty">long long</span> b) {
+    <span class="ty">long long</span> l = a / <span class="fn">gcd</span>(a, b) * b;   <span class="cm">// lcm(a,b)</span>
+    <span class="kw">return</span> n/a + n/b - n/l;
+}
+
+<span class="cm">// ====== Bài chu kỳ (Nghệ An): quy luật lặp sau mỗi T bước ======</span>
+<span class="cm">// Giả sử trong 1 chu kỳ T có 'good' phần tử thỏa mãn.</span>
+<span class="cm">// Tổng = (số chu kỳ đầy đủ)*good + (đếm trong phần dư).</span>
+<span class="ty">long long</span> full = n / T;
+<span class="ty">long long</span> ans  = full * good;
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">1</span>; i &lt;= n % T; i++)
+    <span class="kw">if</span> (<span class="fn">isGood</span>(i)) ans++;     <span class="cm">// xử lý phần lẻ cuối, tối đa T bước</span></pre>
+
+<div class="tip"><b>Mở rộng 3 tập hợp:</b> Chia hết a, b hoặc c = |A|+|B|+|C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|. Quy luật: cộng lẻ phần tử, trừ chẵn phần tử.</div>
+
+<!-- 1.5 -->
+<h3 class="topic" id="t5">1.5 Lũy thừa nhanh &amp; Tính chất số nguyên tố</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Lũy thừa nhanh (Binary Exponentiation):</b> tính a<sup>b</sup> mod m trong <span class="complexity">O(log b)</span> thay vì O(b). Ý tưởng: a<sup>b</sup> = (a<sup>b/2</sup>)² nếu b chẵn, = a · a<sup>b−1</sup> nếu b lẻ.</p>
+
+<p><b>Tìm chữ số tận cùng</b> của a<sup>b</sup> = a<sup>b</sup> mod 10. Dùng lũy thừa nhanh với m = 10.</p>
+
+<p><b>Kiểm tra số nguyên tố</b> trong <span class="complexity">O(√N)</span>: chỉ cần thử chia đến √n.</p>
+
+<p><b>Sàng Eratosthenes</b>: tìm mọi số nguyên tố ≤ N trong <span class="complexity">O(N log log N)</span>. Khởi tạo tất cả là nguyên tố, rồi gạch bỏ bội của từng số nguyên tố.</p>
+
+<p><b>Hàm Phi Euler ϕ(n):</b> đếm số lượng số trong [1, n] nguyên tố cùng nhau với n. Công thức: ϕ(n) = n · ∏(1 − 1/p) với p là các ước nguyên tố của n.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Chữ số tận cùng của A^B (Bắc Giang)</span>
+<span class="prob">Đếm cặp nguyên tố cùng nhau (Thái Nguyên)</span>
+<span class="prob">Ước nguyên tố lớn nhất (Hà Nội CSP)</span>
+<span class="prob">Đếm tổng 2 phần tử là SNT (Ninh Bình)</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Lũy thừa nhanh: a^b mod m — O(log b) ======</span>
+<span class="ty">long long</span> <span class="fn">power</span>(<span class="ty">long long</span> a, <span class="ty">long long</span> b, <span class="ty">long long</span> m) {
+    <span class="ty">long long</span> res = <span class="nu">1</span> % m;
+    a %= m;
+    <span class="kw">while</span> (b &gt; <span class="nu">0</span>) {
+        <span class="kw">if</span> (b &amp; <span class="nu">1</span>) res = res * a % m; <span class="cm">// bit cuối là 1 -> nhân a</span>
+        a = a * a % m;               <span class="cm">// bình phương cơ số</span>
+        b &gt;&gt;= <span class="nu">1</span>;                     <span class="cm">// dịch sang bit kế tiếp</span>
+    }
+    <span class="kw">return</span> res;
+}
+
+<span class="cm">// ====== Chữ số tận cùng của A^B (Bắc Giang) ======</span>
+<span class="cm">// = power(A, B, 10). Lưu ý B có thể = 0 (kết quả 1).</span>
+
+<span class="cm">// ====== Kiểm tra số nguyên tố — O(sqrt(n)) ======</span>
+<span class="kw">bool</span> <span class="fn">isPrime</span>(<span class="ty">long long</span> n) {
+    <span class="kw">if</span> (n &lt; <span class="nu">2</span>) <span class="kw">return</span> <span class="kw">false</span>;
+    <span class="kw">for</span> (<span class="ty">long long</span> i = <span class="nu">2</span>; i * i &lt;= n; i++)
+        <span class="kw">if</span> (n % i == <span class="nu">0</span>) <span class="kw">return</span> <span class="kw">false</span>;
+    <span class="kw">return</span> <span class="kw">true</span>;
+}
+
+<span class="cm">// ====== Sàng Eratosthenes — đánh dấu SNT đến N ======</span>
+<span class="kw">const</span> <span class="ty">int</span> N = <span class="nu">1000000</span>;
+<span class="kw">bool</span> composite[N + <span class="nu">1</span>];  <span class="cm">// false = nguyên tố</span>
+<span class="kw">void</span> <span class="fn">sieve</span>() {
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">2</span>; (<span class="ty">long long</span>)i * i &lt;= N; i++)
+        <span class="kw">if</span> (!composite[i])
+            <span class="kw">for</span> (<span class="ty">int</span> j = i * i; j &lt;= N; j += i)
+                composite[j] = <span class="kw">true</span>; <span class="cm">// gạch bội của i</span>
+}
+
+<span class="cm">// ====== Ước nguyên tố lớn nhất của n (Hà Nội CSP) ======</span>
+<span class="ty">long long</span> <span class="fn">largestPrimeFactor</span>(<span class="ty">long long</span> n) {
+    <span class="ty">long long</span> ans = <span class="nu">1</span>;
+    <span class="kw">for</span> (<span class="ty">long long</span> i = <span class="nu">2</span>; i * i &lt;= n; i++)
+        <span class="kw">while</span> (n % i == <span class="nu">0</span>) { ans = i; n /= i; }
+    <span class="kw">if</span> (n &gt; <span class="nu">1</span>) ans = n; <span class="cm">// phần còn lại là 1 SNT lớn</span>
+    <span class="kw">return</span> ans;
+}
+
+<span class="cm">// ====== Hàm Phi Euler ϕ(n) — đếm số nguyên tố cùng nhau với n ======</span>
+<span class="ty">long long</span> <span class="fn">phi</span>(<span class="ty">long long</span> n) {
+    <span class="ty">long long</span> result = n;
+    <span class="kw">for</span> (<span class="ty">long long</span> p = <span class="nu">2</span>; p * p &lt;= n; p++) {
+        <span class="kw">if</span> (n % p == <span class="nu">0</span>) {
+            <span class="kw">while</span> (n % p == <span class="nu">0</span>) n /= p;
+            result -= result / p;   <span class="cm">// nhân hệ số (1 - 1/p)</span>
+        }
+    }
+    <span class="kw">if</span> (n &gt; <span class="nu">1</span>) result -= result / n;
+    <span class="kw">return</span> result;
+}</pre>
+
+<div class="note"><b>Đếm tổng 2 phần tử là SNT (Ninh Bình):</b> Dùng sàng đánh dấu trước. Sau đó với mảng đếm tần suất giá trị <code>cnt[v]</code>, duyệt mọi giá trị tổng S là số nguyên tố và cộng dồn các cặp. Kết hợp ý tưởng của mục 3.1 (Two Sum).</div>
+</section>
+
+<!-- ============================================================= -->
+<!-- NHÓM 2 -->
+<!-- ============================================================= -->
+<section class="group" id="g2">
+<h2 class="group-title">2. Mô phỏng, Rẽ nhánh (If-Else) &amp; CTDL cơ bản</h2>
+<div class="note"><b>Tư duy nhóm này:</b> Không khó thuật toán nhưng dễ mất điểm do <b>đọc đề ẩu</b> và <b>quên trường hợp biên (edge case)</b>. Phải đọc kỹ từng mốc, từng điều kiện, và <b>tự kiểm tra với ví dụ trong đề</b> trước khi nộp.</div>
+
+<!-- 2.1 -->
+<h3 class="topic" id="t6">2.1 Mô phỏng bảng giá lũy tiến (if – else if – else)</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Tính tiền lũy tiến (bậc thang):</b> mỗi mốc có đơn giá khác nhau, áp dụng dần cho phần vượt mốc trước. Khác với "tính theo mốc đạt được" (toàn bộ tính theo một giá).</p>
+<p>Nguyên tắc cài đặt: dùng chuỗi <code>if – else if – else</code>, xét từ mốc thấp đến cao. Mỗi bậc chỉ tính cho <b>phần lượng nằm trong bậc đó</b>.</p>
+<div class="warn"><b>Đọc kỹ:</b> "Giá taxi 15.000đ cho km đầu, 10.000đ/km tiếp theo" là <b>lũy tiến</b>. "Đi dưới 10km giá 200k, trên 10km giá 150k/km" là <b>theo mốc</b>. Hai cách tính cho kết quả khác nhau hoàn toàn!</div>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Tiền taxi theo mốc (Kiên Giang)</span>
+<span class="prob">Tiền bánh theo loại (Sóc Trăng)</span>
+<span class="prob">Tổng tiền theo điều kiện (Cần Thơ)</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== VD taxi lũy tiến (Kiên Giang) ======</span>
+<span class="cm">// 1 km đầu : 15000đ</span>
+<span class="cm">// km 2..30 : 13000đ/km</span>
+<span class="cm">// km > 30  : 11000đ/km</span>
+<span class="ty">long long</span> <span class="fn">taxiFare</span>(<span class="ty">long long</span> km) {
+    <span class="ty">long long</span> cost = <span class="nu">0</span>;
+    <span class="kw">if</span> (km &gt;= <span class="nu">1</span>) cost += <span class="nu">15000</span>;             <span class="cm">// km đầu</span>
+    <span class="kw">if</span> (km &gt;= <span class="nu">2</span>) {
+        <span class="ty">long long</span> mid = min(km, <span class="nu">30</span>LL) - <span class="nu">1</span>;  <span class="cm">// số km trong bậc 2..30</span>
+        cost += mid * <span class="nu">13000</span>;
+    }
+    <span class="kw">if</span> (km &gt; <span class="nu">30</span>) cost += (km - <span class="nu">30</span>) * <span class="nu">11000</span>; <span class="cm">// phần vượt 30km</span>
+    <span class="kw">return</span> cost;
+}
+
+<span class="cm">// ====== VD tính tiền theo loại bánh (Sóc Trăng) ======</span>
+<span class="ty">long long</span> <span class="fn">cakePrice</span>(<span class="ty">int</span> type, <span class="ty">int</span> qty) {
+    <span class="ty">long long</span> unit;
+    <span class="kw">if</span>      (type == <span class="nu">1</span>) unit = <span class="nu">12000</span>;
+    <span class="kw">else if</span> (type == <span class="nu">2</span>) unit = <span class="nu">15000</span>;
+    <span class="kw">else</span>              unit = <span class="nu">20000</span>;        <span class="cm">// else bao trọn phần còn lại</span>
+    <span class="kw">return</span> unit * qty;
+}</pre>
+
+<div class="tip"><b>Mẹo:</b> Sau khi viết xong, lấy chính ví dụ trong đề thế vào kiểm tra bằng tay. Nếu khớp mới yên tâm — đây là lỗi sai nhiều nhất ở nhóm mô phỏng.</div>
+
+<!-- 2.2 -->
+<h3 class="topic" id="t7">2.2 Xử lý Logic &amp; Bất đẳng thức</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Phương trình bậc 2</b> ax² + bx + c = 0 (a ≠ 0): xét biệt thức Δ = b² − 4ac.</p>
+<table>
+<tr><th>Điều kiện</th><th>Số nghiệm</th></tr>
+<tr><td>Δ &gt; 0</td><td>2 nghiệm phân biệt</td></tr>
+<tr><td>Δ = 0</td><td>1 nghiệm kép</td></tr>
+<tr><td>Δ &lt; 0</td><td>vô nghiệm</td></tr>
+</table>
+<div class="warn"><b>Đừng quên trường hợp a = 0:</b> khi đó không phải bậc 2 mà là phương trình bậc nhất bx + c = 0. Đề thường "gài" trường hợp này để loại bài cẩu thả.</div>
+<p><b>Bài chia đều:</b> "Chia n vật cho k người mỗi người bằng nhau" ⟺ <code>n % k == 0</code>.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Đếm PT bậc 2 có nghiệm (Đắk Lắk)</span>
+<span class="prob">Chia đều quả cam (Nam Định)</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Đếm số PT bậc 2 có nghiệm thực (Đắk Lắk) ======</span>
+<span class="cm">// Tính Delta bằng SỐ NGUYÊN để tránh sai số (b, a, c nguyên).</span>
+<span class="ty">int</span> <span class="fn">countSolvable</span>(<span class="ty">int</span> a, <span class="ty">int</span> b, <span class="ty">int</span> c) {
+    <span class="kw">if</span> (a == <span class="nu">0</span>) {
+        <span class="cm">// bậc nhất: bx + c = 0</span>
+        <span class="kw">if</span> (b != <span class="nu">0</span>) <span class="kw">return</span> <span class="nu">1</span>;        <span class="cm">// 1 nghiệm</span>
+        <span class="kw">return</span> (c == <span class="nu">0</span>) ? -<span class="nu">1</span> : <span class="nu">0</span>;     <span class="cm">// vô số / vô nghiệm</span>
+    }
+    <span class="ty">long long</span> delta = (<span class="ty">long long</span>)b * b - <span class="nu">4</span>LL * a * c;
+    <span class="kw">if</span> (delta &lt; <span class="nu">0</span>)  <span class="kw">return</span> <span class="nu">0</span>;          <span class="cm">// vô nghiệm</span>
+    <span class="kw">if</span> (delta == <span class="nu">0</span>) <span class="kw">return</span> <span class="nu">1</span>;          <span class="cm">// nghiệm kép</span>
+    <span class="kw">return</span> <span class="nu">2</span>;                          <span class="cm">// 2 nghiệm</span>
+}
+
+<span class="cm">// ====== Chia đều quả cam (Nam Định) ======</span>
+<span class="cm">// n quả cam, k người. Chia đều được không?</span>
+<span class="kw">bool</span> <span class="fn">canDivide</span>(<span class="ty">long long</span> n, <span class="ty">long long</span> k) {
+    <span class="kw">return</span> k != <span class="nu">0</span> &amp;&amp; n % k == <span class="nu">0</span>;
+}</pre>
+
+<div class="warn"><b>Tính Δ bằng số nguyên:</b> dùng <code>(long long)b*b - 4LL*a*c</code>, không dùng <code>sqrt</code>. So sánh Δ với 0 chỉ cần phép so sánh số nguyên — chính xác tuyệt đối, không lo sai số.</div>
+
+<!-- 2.3 -->
+<h3 class="topic" id="t8">2.3 Cấu trúc dữ liệu Stack / Vector (Ngăn xếp)</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Stack (ngăn xếp)</b> hoạt động theo nguyên tắc <b>LIFO</b> (Last In First Out — vào sau ra trước). Thao tác: <code>push</code> (thêm vào đỉnh), <code>pop</code> (lấy ra khỏi đỉnh), <code>top</code> (xem đỉnh).</p>
+<p>Stack rất hợp cho bài "xóa/gộp các phần tử kề nhau giống nhau", vì ta luôn so sánh phần tử mới với <b>đỉnh stack</b> (phần tử kề trái gần nhất còn lại).</p>
+<p>Trong C++ có thể dùng <code>std::stack</code> hoặc đơn giản hơn là <code>std::vector</code> (dùng <code>push_back</code>/<code>pop_back</code>/<code>back</code>).</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Xóa 3 tín hiệu giống nhau liên tiếp (Đà Nẵng)</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Xóa 3 ký tự giống nhau liên tiếp (Đà Nẵng) ======</span>
+<span class="cm">// Mỗi lần xuất hiện 3 ký tự giống nhau liền kề thì xóa.</span>
+<span class="cm">// Dùng stack lưu (ký tự, số lần lặp liên tiếp hiện tại).</span>
+<span class="ty">string</span> <span class="fn">removeTriples</span>(<span class="ty">string</span> s) {
+    vector&lt;pair&lt;<span class="ty">char</span>, <span class="ty">int</span>&gt;&gt; st;   <span class="cm">// (ký tự, đếm)</span>
+    <span class="kw">for</span> (<span class="ty">char</span> c : s) {
+        <span class="kw">if</span> (!st.<span class="fn">empty</span>() &amp;&amp; st.<span class="fn">back</span>().first == c) {
+            st.<span class="fn">back</span>().second++;          <span class="cm">// tăng đếm phần tử đỉnh</span>
+            <span class="kw">if</span> (st.<span class="fn">back</span>().second == <span class="nu">3</span>)    <span class="cm">// đủ 3 -> xóa cụm</span>
+                st.<span class="fn">pop_back</span>();
+        } <span class="kw">else</span> {
+            st.<span class="fn">push_back</span>({c, <span class="nu">1</span>});       <span class="cm">// ký tự mới</span>
+        }
+    }
+    <span class="cm">// dựng lại chuỗi kết quả</span>
+    <span class="ty">string</span> res;
+    <span class="kw">for</span> (<span class="kw">auto</span> &amp;pr : st)
+        res.<span class="fn">append</span>(pr.second, pr.first);
+    <span class="kw">return</span> res;
+}</pre>
+
+<div class="note"><b>Độ phức tạp <span class="complexity">O(N)</span>:</b> mỗi ký tự được push và pop tối đa 1 lần. Cách này tốt hơn nhiều so với việc xóa rồi quét lại chuỗi nhiều lần (O(N²)).</div>
+</section>
+
+<!-- ============================================================= -->
+<!-- NHÓM 3 -->
+<!-- ============================================================= -->
+<section class="group" id="g3">
+<h2 class="group-title">3. Mảng 1 chiều, Tìm kiếm &amp; Tham lam (Greedy)</h2>
+
+<!-- 3.1 -->
+<h3 class="topic" id="t9">3.1 Đếm phân phối (Mảng đánh dấu) &amp; Two Pointers — Bài "Two Sum"</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Bài toán Two Sum:</b> đếm số cặp (i, j) sao cho A[i] + A[j] = T.</p>
+<p><b>Cách trâu</b> hai vòng lặp lồng nhau là <span class="bad">O(N²)</span> → TLE khi N lớn.</p>
+<p><b>Cách 1 — Mảng tần suất (đếm phân phối):</b> nếu giá trị nhỏ (≤ 10<sup>6</sup>), dùng mảng <code>cnt[v]</code> đếm số lần xuất hiện giá trị v. Với mỗi giá trị x, phần bù cần tìm là <code>T − x</code>. Đạt <span class="complexity">O(N + V)</span>.</p>
+<p><b>Cách 2 — Two Pointers:</b> nếu mảng đã sắp xếp, dùng hai con trỏ trái/phải tiến lại gần nhau. Đạt <span class="complexity">O(N log N)</span> (do sắp xếp).</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Đếm số cặp Ai + Aj = T (Phú Yên)</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== CÁCH 1: Mảng tần suất (giá trị nhỏ, nhanh nhất) ======</span>
+<span class="cm">// Đếm số cặp (i &lt; j) có A[i]+A[j]=T.</span>
+<span class="ty">long long</span> <span class="fn">countPairs</span>(vector&lt;<span class="ty">int</span>&gt;&amp; a, <span class="ty">int</span> T) {
+    <span class="kw">const</span> <span class="ty">int</span> MAXV = <span class="nu">1000000</span>;
+    vector&lt;<span class="ty">long long</span>&gt; cnt(MAXV + <span class="nu">1</span>, <span class="nu">0</span>);
+    <span class="ty">long long</span> pairs = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="ty">int</span> x : a) {
+        <span class="ty">int</span> need = T - x;               <span class="cm">// phần bù cần tìm</span>
+        <span class="kw">if</span> (need &gt;= <span class="nu">0</span> &amp;&amp; need &lt;= MAXV)
+            pairs += cnt[need];        <span class="cm">// ghép với các số đã gặp</span>
+        cnt[x]++;                      <span class="cm">// đánh dấu x đã xuất hiện</span>
+    }
+    <span class="kw">return</span> pairs;
+}
+
+<span class="cm">// ====== CÁCH 2: Two Pointers (sau khi sort) ======</span>
+<span class="ty">long long</span> <span class="fn">countPairsSorted</span>(vector&lt;<span class="ty">int</span>&gt; a, <span class="ty">int</span> T) {
+    sort(a.<span class="fn">begin</span>(), a.<span class="fn">end</span>());
+    <span class="ty">int</span> l = <span class="nu">0</span>, r = a.<span class="fn">size</span>() - <span class="nu">1</span>;
+    <span class="ty">long long</span> pairs = <span class="nu">0</span>;
+    <span class="kw">while</span> (l &lt; r) {
+        <span class="ty">int</span> s = a[l] + a[r];
+        <span class="kw">if</span> (s == T) { pairs++; l++; r--; }   <span class="cm">// (xử lý trùng tùy đề)</span>
+        <span class="kw">else if</span> (s &lt; T) l++;                  <span class="cm">// cần lớn hơn -> dời trái</span>
+        <span class="kw">else</span>            r--;                  <span class="cm">// cần nhỏ hơn -> dời phải</span>
+    }
+    <span class="kw">return</span> pairs;
+}</pre>
+
+<div class="tip"><b>Chọn cách nào?</b> Giá trị nhỏ → mảng tần suất (nhanh, O(N)). Giá trị lớn nhưng N vừa → sort + two pointers, hoặc dùng <code>map</code>/<code>unordered_map</code> thay mảng.</div>
+
+<!-- 3.2 -->
+<h3 class="topic" id="t10">3.2 Tham lam cơ bản (Greedy)</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Tham lam</b> = tại mỗi bước chọn phương án "tốt nhất tại chỗ" để đạt mục tiêu nhanh/tiết kiệm nhất.</p>
+<p><b>Bài trả tiền thừa (đổi tiền):</b> với hệ mệnh giá "đẹp" như {1, 2, 5} (hay {1, 5, 10…}), luôn ưu tiên dùng mệnh giá lớn nhất trước → số tờ ít nhất. Đây là greedy chuẩn.</p>
+<div class="note"><b>Lưu ý:</b> Greedy đổi tiền chỉ đúng với hệ mệnh giá "canonical" (như tiền Việt). Với hệ tùy ý phải dùng quy hoạch động. Trong đề HSG cơ bản, mệnh giá luôn cho phép greedy.</div>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Trả tiền thừa mệnh giá 5,2,1 (Kon Tum)</span>
+<span class="prob">Số vật phẩm cần mua bù (Vĩnh Phúc)</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Trả tiền thừa với mệnh giá {5, 2, 1} (Kon Tum) ======</span>
+<span class="cm">// Trả số tiền 'n' bằng ít tờ nhất.</span>
+<span class="ty">long long</span> <span class="fn">minCoins</span>(<span class="ty">long long</span> n) {
+    <span class="ty">int</span> coins[] = {<span class="nu">5</span>, <span class="nu">2</span>, <span class="nu">1</span>};      <span class="cm">// xét từ lớn đến nhỏ</span>
+    <span class="ty">long long</span> total = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="ty">int</span> c : coins) {
+        total += n / c;            <span class="cm">// dùng tối đa mệnh giá c</span>
+        n %= c;                    <span class="cm">// phần còn lại</span>
+    }
+    <span class="kw">return</span> total;
+}
+
+<span class="cm">// ====== Số vật phẩm cần mua bù (Vĩnh Phúc) ======</span>
+<span class="cm">// Đang có 'have', cần đạt 'need'. Mua bù phần thiếu (không âm).</span>
+<span class="ty">long long</span> <span class="fn">buyToReach</span>(<span class="ty">long long</span> have, <span class="ty">long long</span> need) {
+    <span class="kw">return</span> max(<span class="nu">0</span>LL, need - have); <span class="cm">// đã đủ thì mua 0</span>
+}</pre>
+
+<!-- 3.3 -->
+<h3 class="topic" id="t11">3.3 Hình học tọa độ</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Tìm đỉnh thứ 4 của hình chữ nhật/hình vuông</b> khi biết 3 đỉnh: dùng tính chất các cặp tọa độ. Trong hình chữ nhật song song trục, mỗi giá trị x (và y) xuất hiện đúng <b>2 lần</b>. Đỉnh còn thiếu có tọa độ là giá trị "xuất hiện 1 lần".</p>
+<p><b>Mẹo XOR cực gọn:</b> với 3 đỉnh, đỉnh thứ 4 có:</p>
+<div class="formula">x₄ = x₁ ⊕ x₂ ⊕ x₃, &nbsp;&nbsp; y₄ = y₁ ⊕ y₂ ⊕ y₃</div>
+<p>Vì giá trị xuất hiện 2 lần sẽ tự triệt tiêu khi XOR (a ⊕ a = 0), chỉ còn lại giá trị lẻ — chính là tọa độ đỉnh cần tìm.</p>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Tọa độ đỉnh thứ 4 hình vuông (Bến Tre)</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== Đỉnh thứ 4 của hình chữ nhật song song trục (Bến Tre) ======</span>
+<span class="cm">// CÁCH 1: dùng min/max — đỉnh thứ 4 = (tổng x - x trùng, ...)</span>
+<span class="cm">// CÁCH 2: dùng XOR cực ngắn.</span>
+<span class="kw">void</span> <span class="fn">findFourth</span>(<span class="ty">int</span> x1,<span class="ty">int</span> y1,<span class="ty">int</span> x2,<span class="ty">int</span> y2,<span class="ty">int</span> x3,<span class="ty">int</span> y3) {
+    <span class="ty">int</span> x4 = x1 ^ x2 ^ x3;   <span class="cm">// giá trị xuất hiện lẻ lần còn lại</span>
+    <span class="ty">int</span> y4 = y1 ^ y2 ^ y3;
+    cout &lt;&lt; x4 &lt;&lt; <span class="st">" "</span> &lt;&lt; y4 &lt;&lt; <span class="st">"\n"</span>;
+}</pre>
+<div class="warn"><b>Lưu ý:</b> mẹo XOR chỉ đúng khi cạnh hình <b>song song với trục tọa độ</b> (mỗi tọa độ lặp đúng 2 lần). Nếu hình vuông xoay nghiêng, phải dùng hình học vector (trung điểm 2 đường chéo bằng nhau).</div>
+</section>
+
+<!-- ============================================================= -->
+<!-- NHÓM 4 -->
+<!-- ============================================================= -->
+<section class="group" id="g4">
+<h2 class="group-title">4. Xử lý Xâu ký tự (Strings)</h2>
+
+<!-- 4.1 -->
+<h3 class="topic" id="t12">4.1 Tách, Đếm &amp; Xử lý ký tự</h3>
+
+<div class="card">
+<h4>📖 Lý thuyết</h4>
+<p><b>Các hàm kiểm tra ký tự</b> (trong <code>&lt;cctype&gt;</code>):</p>
+<table>
+<tr><th>Hàm</th><th>Ý nghĩa</th></tr>
+<tr><td><code>isalpha(c)</code></td><td>là chữ cái (a-z, A-Z)</td></tr>
+<tr><td><code>isdigit(c)</code></td><td>là chữ số (0-9)</td></tr>
+<tr><td><code>isalnum(c)</code></td><td>là chữ cái hoặc chữ số</td></tr>
+<tr><td><code>isupper / islower</code></td><td>chữ hoa / chữ thường</td></tr>
+<tr><td><code>toupper / tolower</code></td><td>đổi hoa ↔ thường</td></tr>
+<tr><td><code>isspace(c)</code></td><td>là khoảng trắng/tab/xuống dòng</td></tr>
+</table>
+<p><b>Đổi ký tự số sang giá trị:</b> <code>c - '0'</code> (ví dụ <code>'7' - '0' = 7</code>).</p>
+<p><b>Đếm từ:</b> đếm số lần "chuyển từ khoảng trắng sang ký tự" — mỗi lần bắt đầu một từ mới thì +1. Hoặc dùng <code>stringstream</code> tách theo khoảng trắng.</p>
+<div class="warn"><b>Đọc cả dòng:</b> dùng <code>getline(cin, s)</code> để đọc xâu có khoảng trắng. Cẩn thận sau <code>cin &gt;&gt; n</code> phải <code>cin.ignore()</code> để bỏ ký tự xuống dòng còn sót.</div>
+</div>
+
+<div class="card">
+<h4>🎯 Bài tập tiêu biểu</h4>
+<span class="prob">Tách số từ xâu (An Giang)</span>
+<span class="prob">Đếm số từ trong xâu (Thừa Thiên Huế)</span>
+<span class="prob">Online Bạn Bè - đếm xâu con thỏa mãn (PTNK)</span>
+</div>
+
+<h4>💻 Code mẫu C++</h4>
+<pre><span class="cm">// ====== VD1: Tách các số nguyên ra khỏi một xâu (An Giang) ======</span>
+<span class="cm">// VD: "abc12de345" -> 12, 345. Dùng long long phòng số lớn.</span>
+<span class="kw">void</span> <span class="fn">extractNumbers</span>(<span class="ty">string</span> s) {
+    <span class="ty">long long</span> num = <span class="nu">0</span>;
+    <span class="kw">bool</span> inNumber = <span class="kw">false</span>;
+    <span class="kw">for</span> (<span class="ty">char</span> c : s) {
+        <span class="kw">if</span> (<span class="fn">isdigit</span>(c)) {
+            num = num * <span class="nu">10</span> + (c - <span class="st">'0'</span>); <span class="cm">// gom chữ số thành số</span>
+            inNumber = <span class="kw">true</span>;
+        } <span class="kw">else if</span> (inNumber) {
+            cout &lt;&lt; num &lt;&lt; <span class="st">"\n"</span>;        <span class="cm">// kết thúc 1 số</span>
+            num = <span class="nu">0</span>;
+            inNumber = <span class="kw">false</span>;
+        }
+    }
+    <span class="kw">if</span> (inNumber) cout &lt;&lt; num &lt;&lt; <span class="st">"\n"</span>;   <span class="cm">// số ở cuối xâu</span>
+}
+
+<span class="cm">// ====== VD2: Đếm số từ trong xâu (Thừa Thiên Huế) ======</span>
+<span class="cm">// CÁCH A: đếm điểm bắt đầu từ.</span>
+<span class="ty">int</span> <span class="fn">countWords</span>(<span class="ty">string</span> s) {
+    <span class="ty">int</span> cnt = <span class="nu">0</span>;
+    <span class="kw">bool</span> prevSpace = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="ty">char</span> c : s) {
+        <span class="kw">if</span> (!<span class="fn">isspace</span>(c) &amp;&amp; prevSpace) cnt++; <span class="cm">// bắt đầu từ mới</span>
+        prevSpace = <span class="fn">isspace</span>(c);
+    }
+    <span class="kw">return</span> cnt;
+}
+<span class="cm">// CÁCH B (ngắn gọn): dùng stringstream</span>
+<span class="ty">int</span> <span class="fn">countWords2</span>(<span class="ty">string</span> s) {
+    stringstream ss(s);
+    <span class="ty">string</span> w; <span class="ty">int</span> cnt = <span class="nu">0</span>;
+    <span class="kw">while</span> (ss &gt;&gt; w) cnt++;  <span class="cm">// tự bỏ qua khoảng trắng</span>
+    <span class="kw">return</span> cnt;
+}
+
+<span class="cm">// ====== VD3: Đếm xâu con liên tiếp thỏa điều kiện (PTNK) ======</span>
+<span class="cm">// Mẫu chung: đếm số đoạn con liên tiếp thỏa tính chất.</span>
+<span class="cm">// Kỹ thuật: với mỗi vị trí r, đếm số l hợp lệ kết thúc tại r.</span>
+<span class="cm">// VD: đếm số xâu con chỉ gồm 1 loại ký tự (block giống nhau):</span>
+<span class="ty">long long</span> <span class="fn">countSameBlocks</span>(<span class="ty">string</span> s) {
+    <span class="ty">long long</span> total = <span class="nu">0</span>, run = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; (<span class="ty">int</span>)s.<span class="fn">size</span>(); i++) {
+        <span class="kw">if</span> (i &gt; <span class="nu">0</span> &amp;&amp; s[i] == s[i-<span class="nu">1</span>]) run++;
+        <span class="kw">else</span> run = <span class="nu">1</span>;        <span class="cm">// bắt đầu đoạn mới</span>
+        total += run;          <span class="cm">// thêm các xâu con kết thúc tại i</span>
+    }
+    <span class="kw">return</span> total;
+}</pre>
+
+<div class="tip"><b>Kỹ thuật "đếm theo điểm kết thúc":</b> Với bài đếm xâu con liên tiếp thỏa điều kiện, giữ một biến <code>run</code> = độ dài đoạn hợp lệ kết thúc tại vị trí hiện tại, rồi cộng dồn. Đây là mẫu O(N) thay cho duyệt mọi cặp O(N²).</div>
+</section>
+
+<!-- ============================================================= -->
+<!-- LỜI KHUYÊN -->
+<!-- ============================================================= -->
+<section class="group" id="advice">
+<h2 class="group-title">💡 Lời khuyên tổng ôn cho học sinh</h2>
+
+<div class="card">
+<h4>1️⃣ Ép kiểu dữ liệu — Luôn kiểm tra giới hạn biến</h4>
+<p>Hầu hết Câu 1 có phép nhân hoặc tổng lớn (tới 10<sup>18</sup>). <b>Bắt buộc</b> dùng <code>long long</code>.</p>
+<table>
+<tr><th>Kiểu</th><th>Giới hạn (xấp xỉ)</th><th>Dùng khi</th></tr>
+<tr><td><code>int</code></td><td>~2,1 × 10<sup>9</sup></td><td>biến nhỏ, chỉ số mảng</td></tr>
+<tr><td><code>long long</code></td><td>~9,2 × 10<sup>18</sup></td><td>tổng/tích lớn — mặc định nên dùng</td></tr>
+</table>
+<div class="warn"><b>Bẫy phổ biến:</b> <code>int a, b; long long c = a * b;</code> — phép nhân <code>a*b</code> thực hiện theo kiểu <code>int</code> rồi mới gán, nên tràn TRƯỚC khi gán. Sửa: <code>long long c = (long long)a * b;</code></div>
+</div>
+
+<div class="card">
+<h4>2️⃣ Khắc phục lỗi TLE — Nhìn N để chọn thuật toán</h4>
+<p>Rèn phản xạ: <b>nhìn giới hạn N là biết độ phức tạp cho phép.</b></p>
+<table>
+<tr><th>Giới hạn N</th><th>Độ phức tạp cho phép</th><th>Hướng làm</th></tr>
+<tr><td>N ≤ 10<sup>9</sup>, 10<sup>18</sup></td><td><span class="complexity">O(1)</span> hoặc <span class="complexity">O(log N)</span></td><td>Công thức toán / lũy thừa nhanh</td></tr>
+<tr><td>N ≤ 10<sup>6</sup>–10<sup>7</sup></td><td>O(N) hoặc O(N log N)</td><td>1 vòng lặp / sort</td></tr>
+<tr><td>N ≤ √-được (≈10<sup>12</sup>)</td><td><span class="complexity">O(√N)</span></td><td>Duyệt ước / phân tích thừa số</td></tr>
+<tr><td>N ≤ 10<sup>4</sup></td><td>O(N²)</td><td>2 vòng lặp lồng</td></tr>
+</table>
+<div class="warn"><b>Quy tắc vàng:</b> Nếu thấy N ≥ 10<sup>9</sup> mà định viết <code>for (i = 1; i &lt;= n; i++)</code> → DỪNG LẠI. Chắc chắn có công thức O(1) hoặc O(log N).</div>
+</div>
+
+<div class="card">
+<h4>3️⃣ Cẩn thận sai số dấu phẩy động</h4>
+<p>Với bài liên quan căn bậc hai (số chính phương) hoặc chia, <b>hạn chế dùng <code>sqrt()</code> / <code>double</code> trực tiếp</b> khi số lớn — sai số có thể lệch ±1.</p>
+<pre><span class="cm">// SAI (có thể lệch): if ((int)sqrt(n) * (int)sqrt(n) == n) ...</span>
+<span class="cm">// ĐÚNG: căn chỉnh lại bằng số nguyên</span>
+<span class="ty">long long</span> k = (<span class="ty">long long</span>)<span class="fn">sqrtl</span>(n);
+<span class="kw">while</span> (k * k &gt; n) k--;          <span class="cm">// hạ xuống nếu lố</span>
+<span class="kw">while</span> ((k+<span class="nu">1</span>)*(k+<span class="nu">1</span>) &lt;= n) k++;  <span class="cm">// nâng lên nếu thiếu</span>
+<span class="cm">// giờ k = floor(sqrt(n)) chính xác, kiểm tra k*k == n</span></pre>
+<div class="tip"><b>Tóm tắt 3 nguyên tắc sống còn:</b> ① <code>long long</code> cho mọi phép nhân/tổng lớn — ② Nhìn N chọn độ phức tạp, đừng vòng lặp khi N khổng lồ — ③ Tránh số thực, ưu tiên số nguyên cho mọi so sánh/căn.</div>
+</div>
+</section>
+
+</div>
+</body>
+</html>
